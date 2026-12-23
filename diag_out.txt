@@ -1,0 +1,6 @@
+original 5 samples           per-sample  n=  84  rho=-0.369  p=0.00056
+original 5 samples           global      n=  84  rho=-0.225  p=0.039
+original, English only       per-sample  n=  65  rho=-0.256  p=0.04
+original, English only       global      n=  65  rho=-0.114  p=0.37
+phase1 test (40 samples)     per-sample  n= 731  rho=+0.015  p=0.69
+phase1 test (40 samples)     global      n= 731  rho=+0.049  p=0.19

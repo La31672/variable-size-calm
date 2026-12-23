@@ -1,0 +1,37 @@
+Phase 1 report - 5532 chunks, 254 samples
+
+Overall Spearman(surprisal, margin) = +0.041  (p = 0.0021, 95% CI +0.014 to +0.069)
+Excluding chunks that fail to rebuild even without noise (34 chunks): +0.030
+Gate (clearly stronger than -0.2): FAIL
+
+Other measures of spare room vs surprisal (Spearman; the idea predicts that
+easy text has MORE room, i.e. a negative rho for every measure):
+measure           all    wiki    news    code
+noise_margin   +0.041  +0.001  -0.019  +0.060
+vae_std        -0.216  -0.293  -0.351  -0.042
+logit_gap      -0.184  -0.230  -0.223  -0.017
+
+source       chunks     rho  avg surprisal  avg margin   recon
+wiki           2636  +0.001           3.75       0.782   99.7%
+code           1382  +0.060           2.72       0.752   98.0%
+news           1307  -0.019           4.15       0.790  100.0%
+boilerplate     207  +0.083           2.29       0.797  100.0%
+
+type         chunks     rho  avg surprisal  avg margin   recon
+prose          2255  +0.018           4.09       0.783   99.7%
+code           1382  +0.060           2.72       0.752   98.0%
+name           1233  +0.004           3.96       0.782   99.9%
+number          418  +0.010           2.56       0.797  100.0%
+boilerplate     207  +0.083           2.29       0.797  100.0%
+id               37  -0.148           3.41       0.795  100.0%
+
+Hard-to-predict chunks (surprisal above 4.92 bits, top quarter):
+type         chunks  avg margin
+boilerplate      22       0.811
+code            246       0.765
+id               11       0.782
+name            358       0.782
+number           45       0.798
+prose           700       0.784
+If number/id keep a higher margin than name/prose here, storage difficulty and
+prediction difficulty really are different.

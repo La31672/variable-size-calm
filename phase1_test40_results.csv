@@ -1,0 +1,813 @@
+sample_id,source,chunk_index,type,chunk_text,recon_ok,noise_margin,surprisal_bits
+216,code,0,code,def _repr_fn,1,0.800000011920929,9.504
+216,code,1,code,"(fields, globals):
+",1,0.800000011920929,7.577
+216,code,2,code,    fn = _,1,0.800000011920929,4.001
+216,code,3,code,create_fn('__repr,1,0.75,4.843
+216,code,4,code,"__',
+                    ('",1,0.8500000238418579,3.156
+216,code,5,code,"self',),
+                   ",1,0.75,1.728
+216,code,6,code, ['return self.__,1,0.699999988079071,4.067
+216,code,7,code,class__.__qualname,1,0.699999988079071,2.347
+216,code,8,code,"__ + f""",1,0.800000011920929,3.465
+216,code,9,code,"(' +
+                     ',",1,0.699999988079071,3.942
+216,code,10,code, '.join([f,1,0.800000011920929,0.831
+216,code,11,code,"""{f.name}",1,0.8999999761581421,2.478
+216,code,12,code,={{self.{f,1,0.75,4.962
+216,code,13,code,.name}!r,0,0.0,2.925
+216,code,14,code,"}}""
+                                for f",1,0.75,2.374
+216,code,15,code," in fields]) +
+",1,0.699999988079071,0.879
+216,code,16,code,"                     ')""'],
+",1,0.800000011920929,1.829
+216,code,17,code,                     globals=globals,1,0.75,2.851
+216,code,18,code,")
+    return _",1,0.800000011920929,1.56
+216,code,19,code,recursive_repr(fn),1,0.800000011920929,5.567
+98,news,0,prose,Georgian and,1,0.75,6.016
+98,news,1,name, South Ossetian,1,0.8500000238418579,2.498
+98,news,2,prose, forces overnight accused each,1,0.699999988079071,7.966
+98,news,3,prose, other of trying to,1,0.75,1.79
+98,news,4,prose, storm the other side,1,0.699999988079071,3.088
+98,news,5,name,'s positions in Georgia,1,0.8500000238418579,2.708
+98,news,6,prose,'s breakaway region,1,0.75,0.93
+98,news,7,name, of South Osset,1,0.75,0.149
+98,news,8,name,"ia, as four",1,0.800000011920929,4.372
+98,news,9,name, Georgian soldiers were reported,1,0.699999988079071,2.227
+98,news,10,prose, to be wounded.,1,0.75,3.679
+194,news,0,name,RealNetworks Inc,1,0.699999988079071,6.74
+194,news,1,prose,. survived the dot,1,0.800000011920929,5.983
+194,news,2,prose,-com collapse and an,1,0.800000011920929,3.986
+194,news,3,name, assault from Microsoft Corp,1,0.8500000238418579,3.09
+194,news,4,prose,. Now it's,1,0.8999999761581421,3.899
+194,news,5,prose, trying to remake itself,1,0.8500000238418579,2.791
+194,news,6,prose, into a provider of,1,0.699999988079071,2.538
+194,news,7,name, paid Internet content.,1,0.800000011920929,5.098
+227,boilerplate,0,boilerplate,Please do not reply,1,0.8500000238418579,6.417
+227,boilerplate,1,boilerplate, to this email.,1,0.699999988079071,0.978
+227,boilerplate,2,boilerplate, This mailbox is not,1,0.8999999761581421,3.736
+227,boilerplate,3,boilerplate, monitored and you will,1,0.800000011920929,2.145
+227,boilerplate,4,boilerplate, not receive a response,1,0.800000011920929,0.524
+227,boilerplate,5,boilerplate,. If you have,1,0.8500000238418579,1.427
+227,boilerplate,6,boilerplate," any questions, please",1,0.75,1.282
+227,boilerplate,7,boilerplate, visit our help center,1,0.75,3.007
+227,boilerplate,8,boilerplate, or contact our support,1,0.699999988079071,2.006
+107,news,0,name,Democratic White House hopeful,1,0.800000011920929,6.906
+107,news,1,name, Senator John Kerry warned,1,0.8500000238418579,6.735
+107,news,2,name, that President George W,1,0.75,2.793
+107,news,3,prose,. Bush's plan,1,0.75,1.487
+107,news,4,number, to withdraw 70,1,0.800000011920929,5.077
+107,news,5,number,",000 troops from",1,0.75,0.477
+107,news,6,name, Europe and Asia would,1,0.75,4.946
+107,news,7,prose, hinder the war on,1,0.800000011920929,4.101
+107,news,8,prose, terrorism and embold,1,0.800000011920929,2.88
+107,news,9,name,en North Korea.,1,0.800000011920929,3.204
+10,wiki,0,prose,In the early ,1,0.75,4.185
+10,wiki,1,number,"730s, he",1,0.75,6.665
+10,wiki,2,name, travelled in the Jiang,1,0.8500000238418579,7.424
+10,wiki,3,name,su / Zhe,1,0.800000011920929,3.983
+10,wiki,4,name,jiang area; his,1,0.75,3.372
+10,wiki,5,prose," earliest surviving poem,",1,0.800000011920929,4.159
+10,wiki,6,prose, describing a poetry contest,1,0.800000011920929,6.813
+10,wiki,7,prose,", is thought to",1,0.800000011920929,2.78
+10,wiki,8,prose, date from the end,1,0.800000011920929,2.449
+10,wiki,9,prose," of this period,",1,0.6499999761581421,1.745
+10,wiki,10,number, around 735.,1,0.8500000238418579,2.328
+10,wiki,11,prose," In that year,",1,0.75,3.625
+10,wiki,12,prose, he took the civil,1,0.75,3.442
+10,wiki,13,prose," service exam, likely",1,0.75,4.127
+10,wiki,14,name, in Chang 'an,1,0.6499999761581421,5.507
+10,wiki,15,prose,". He failed,",1,0.800000011920929,3.843
+10,wiki,16,prose, to his surprise and,1,0.800000011920929,4.674
+10,wiki,17,prose, that of centuries of,1,0.800000011920929,6.025
+10,wiki,18,prose, later critics. Hung,1,0.8500000238418579,7.405
+10,wiki,19,prose, concludes that he probably,1,0.8999999761581421,5.867
+10,wiki,20,prose, failed because his prose,1,0.800000011920929,4.185
+10,wiki,21,prose, style at the time,1,0.800000011920929,2.679
+10,wiki,22,prose, was too dense and,1,0.699999988079071,3.456
+10,wiki,23,name," obscure, while Ch",1,0.699999988079071,5.867
+10,wiki,24,name,ou suggests his failure,1,0.75,6.266
+10,wiki,25,prose, to cultivate connections in,1,0.75,6.538
+10,wiki,26,prose, the capital may have,1,0.75,1.61
+10,wiki,27,prose, been to blame.,1,0.8500000238418579,1.802
+10,wiki,28,prose," After this failure,",1,0.800000011920929,2.746
+10,wiki,29,prose, he went back to,1,0.8500000238418579,2.708
+10,wiki,30,prose," traveling, this time",1,0.6499999761581421,5.413
+10,wiki,31,name, around Shandong,1,0.800000011920929,3.121
+10,wiki,32,name, and Hebei.,1,0.800000011920929,1.554
+66,news,0,prose,It's barely dawn,1,0.949999988079071,8.043
+66,news,1,name, when Mike Fitzpatrick,1,0.800000011920929,6.432
+66,news,2,prose, starts his shift with,1,0.75,4.765
+66,news,3,prose, a blur of colorful,1,0.8500000238418579,7.453
+66,news,4,prose," maps, figures and",1,0.8500000238418579,5.934
+66,news,5,prose," endless charts, but",1,0.8500000238418579,6.103
+66,news,6,prose, already he knows what,1,0.800000011920929,3.725
+66,news,7,prose, the day will bring,1,0.75,1.723
+66,news,8,prose,. Lightning will strike,1,0.75,6.034
+66,news,9,prose, in places he expects,1,0.75,6.098
+66,news,10,prose,. Winds will pick,1,0.800000011920929,3.649
+66,news,11,prose," up, moist places",1,0.75,8.232
+66,news,12,prose, will dry and flames,1,0.75,4.377
+130,news,0,prose,Amid soaring crude,1,0.800000011920929,8.221
+130,news,1,prose," oil prices, gasoline",1,0.8500000238418579,2.505
+130,news,2,prose, costs have been dropping,1,0.800000011920929,4.986
+130,news,3,prose,. But don't,1,0.8500000238418579,4.003
+130,news,4,prose, expect that to last,1,0.800000011920929,1.991
+130,news,5,prose,", economists say.",1,0.75,3.452
+124,news,0,prose,A team of scientists,1,0.800000011920929,4.789
+124,news,1,prose, is traveling a ,1,0.75,7.608
+124,news,2,id,600-mile stretch of,1,0.8999999761581421,2.397
+124,news,3,name, the Inside Passage this,1,0.8999999761581421,5.908
+124,news,4,prose, month to study the,1,0.800000011920929,2.0
+124,news,5,prose, effects of cruise ship,1,0.75,3.56
+124,news,6,prose, waste and other contaminants,1,0.800000011920929,4.009
+124,news,7,name, in Southeast Alaska waters,1,0.6499999761581421,3.613
+103,news,0,name,The Securities and Exchange,1,0.800000011920929,4.678
+103,news,1,name, Commission is expected to,1,0.8500000238418579,2.631
+103,news,2,name, vote Wednesday to prohibit,1,0.75,4.491
+103,news,3,prose, mutual fund companies from,1,0.800000011920929,3.182
+103,news,4,prose, funneling stock trades,1,0.8999999761581421,5.971
+103,news,5,prose, to brokerage firms that,1,0.8500000238418579,2.814
+103,news,6,prose, agree to promote their,1,0.800000011920929,5.037
+103,news,7,prose, funds to investors.,1,0.800000011920929,2.641
+235,boilerplate,0,boilerplate,Your password has been,1,0.75,7.084
+235,boilerplate,1,boilerplate, successfully changed. If,1,0.800000011920929,3.014
+235,boilerplate,2,boilerplate, you did not make,1,0.800000011920929,2.61
+235,boilerplate,3,boilerplate," this change, please",1,0.75,1.534
+235,boilerplate,4,boilerplate, contact our support team,1,0.699999988079071,2.323
+235,boilerplate,5,boilerplate, immediately so that we,1,0.800000011920929,4.009
+235,boilerplate,6,boilerplate, can secure your account,1,0.8999999761581421,2.64
+200,code,0,code,class FrozenInstanceError,1,0.75,10.015
+200,code,1,code,(AttributeError): pass,1,0.699999988079071,4.245
+200,code,2,code,"
+
+# A sentinel",1,0.8500000238418579,5.752
+200,code,3,code, object for default values,1,0.800000011920929,5.558
+200,code,4,code, to signal that a,1,0.75,4.425
+200,code,5,code," default
+# factory",1,0.699999988079071,4.405
+200,code,6,code, will be used.,1,0.75,2.836
+200,code,7,code,  This is given,1,0.75,4.159
+200,code,8,code, a nice repr(),1,0.699999988079071,7.035
+200,code,9,code," which will appear
+",1,0.75,4.705
+200,code,10,code,# in the function,1,0.75,3.346
+200,code,11,code, signature of dataclasses,1,0.699999988079071,5.122
+212,code,0,code,def _field_assign,1,0.75,10.141
+212,code,1,code,"(frozen, name",1,0.800000011920929,6.889
+212,code,2,code,", value, self",1,0.800000011920929,4.329
+212,code,3,code,"_name):
+    #",1,0.75,3.652
+212,code,4,code, If we're a,1,0.800000011920929,5.116
+212,code,5,code," frozen class, then",1,0.800000011920929,3.027
+212,code,6,code, assign to our fields,1,0.699999988079071,5.181
+212,code,7,code," in __init__
+",1,0.8500000238418579,3.188
+212,code,8,code,    # via object,1,0.75,5.975
+212,code,9,code,.__setattr__. ,1,0.800000011920929,2.218
+212,code,10,code," Otherwise, just use",1,0.699999988079071,2.255
+212,code,11,code," a simple
+   ",1,0.699999988079071,3.406
+212,code,12,code," # assignment.
+   ",1,0.800000011920929,0.624
+212,code,13,code," #
+    # self",1,0.800000011920929,3.179
+212,code,14,code,"_name is what """,1,0.699999988079071,4.13
+212,code,15,code,"self"" is called",1,0.800000011920929,1.046
+212,code,16,code, in this function:,1,0.800000011920929,3.945
+212,code,17,code," don't
+   ",1,0.800000011920929,2.668
+212,code,18,code," # hard-code """,1,0.800000011920929,2.766
+212,code,19,code,"self"", since that",1,0.800000011920929,2.438
+212,code,20,code, might be a field,1,0.800000011920929,3.395
+212,code,21,code," name.
+    if",1,0.75,1.066
+212,code,22,code," frozen:
+        return",1,0.800000011920929,1.252
+212,code,23,code, f'__data,1,0.800000011920929,6.215
+212,code,24,code,class_builtins,1,0.75,5.67
+212,code,25,code,_object__.__setattr__,1,0.75,4.574
+212,code,26,code,"({self_name},{",1,0.6499999761581421,2.51
+212,code,27,code,"name!r},{",0,0.0,3.6
+212,code,28,code,"value})'
+   ",1,0.75,0.823
+212,code,29,code, return f'{self,1,0.8500000238418579,1.719
+212,code,30,code,_name}.{name},1,0.800000011920929,0.886
+77,news,0,prose,A squadron of US,1,0.800000011920929,7.385
+77,news,1,id, Air Force F-,1,0.800000011920929,0.967
+77,news,2,id,15E fighters based,1,0.699999988079071,4.004
+77,news,3,name, in Alaska will fly,1,0.75,3.888
+77,news,4,name, to South Korea next,1,0.800000011920929,2.799
+77,news,5,prose, month for temporary deployment,1,0.8500000238418579,5.134
+77,news,6,prose, aimed at enhancing US,1,0.800000011920929,5.04
+77,news,7,name, firepower on the Korean,1,0.8500000238418579,4.288
+77,news,8,prose," peninsula, US authorities",1,0.75,3.557
+122,news,0,name,Ohio authorities sued Best,1,0.800000011920929,13.216
+122,news,1,name, Buy Co. Inc,1,0.75,1.484
+122,news,2,name,". on Thursday,",1,0.699999988079071,1.515
+122,news,3,prose, alleging the electronics retailer,1,0.800000011920929,1.244
+122,news,4,prose, engaged in unfair and,1,0.75,2.847
+122,news,5,prose, deceptive business practices.,1,0.800000011920929,2.365
+91,news,0,name,Democratic challenger John Kerry,1,0.699999988079071,9.084
+91,news,1,prose, has a commanding lead,1,0.75,3.505
+91,news,2,name, over President Bush in,1,0.800000011920929,1.719
+91,news,3,number, California of 54,1,0.800000011920929,6.609
+91,news,4,number, percent to 38,1,0.8500000238418579,1.508
+91,news,5,prose, percent among likely voters,1,0.699999988079071,1.3
+91,news,6,prose,", a poll released",1,0.800000011920929,2.236
+91,news,7,name, on Tuesday found.,1,0.800000011920929,3.332
+149,news,0,prose,The former main rebel,1,0.8500000238418579,10.526
+149,news,1,name, group during Congo's,1,0.75,6.999
+149,news,2,prose, civil war pulled out,1,0.8999999761581421,4.216
+149,news,3,prose, of a power-sharing,1,0.800000011920929,2.363
+149,news,4,name, transitional government on Monday,1,0.800000011920929,3.25
+149,news,5,prose,", dealing a major",1,0.6499999761581421,2.972
+149,news,6,prose, blow to the country,1,0.800000011920929,1.258
+149,news,7,prose,'s already fragile peace,1,0.800000011920929,2.62
+228,boilerplate,0,boilerplate,We use cookies to,1,0.75,3.806
+228,boilerplate,1,boilerplate, improve your experience on,1,0.8500000238418579,1.352
+228,boilerplate,2,boilerplate, our website. By,1,0.8500000238418579,0.424
+228,boilerplate,3,boilerplate, continuing to browse the,1,0.800000011920929,1.003
+228,boilerplate,4,boilerplate," site, you are",1,0.8500000238418579,0.551
+228,boilerplate,5,boilerplate, agreeing to our use,1,0.8500000238418579,0.033
+228,boilerplate,6,boilerplate, of cookies. You,1,0.800000011920929,1.019
+228,boilerplate,7,boilerplate, can change your cookie,1,0.8500000238418579,0.469
+228,boilerplate,8,boilerplate, settings at any time,1,0.800000011920929,0.09
+232,boilerplate,0,boilerplate,"Best regards, and",1,0.75,7.397
+232,boilerplate,1,boilerplate, thank you again for,1,0.800000011920929,2.409
+232,boilerplate,2,boilerplate, your patience. Please,1,0.800000011920929,3.648
+232,boilerplate,3,boilerplate, let me know if,1,0.75,0.999
+232,boilerplate,4,boilerplate, there is anything else,1,0.8500000238418579,1.025
+232,boilerplate,5,boilerplate, I can help you,1,0.699999988079071,0.687
+232,boilerplate,6,boilerplate, with. I look,1,0.699999988079071,2.077
+232,boilerplate,7,boilerplate, forward to hearing from,1,0.800000011920929,0.288
+55,wiki,0,prose,"In the aftermath,",1,0.800000011920929,6.402
+55,wiki,1,name, the Japanese Empire immediately,1,0.8500000238418579,7.76
+55,wiki,2,prose, turned its focus to,1,0.8500000238418579,3.743
+55,wiki,3,prose, the two remaining rivals,1,0.800000011920929,6.211
+55,wiki,4,prose, for imperial dominance in,1,0.8500000238418579,4.081
+55,wiki,5,name, the Pacific Ocean:,1,0.800000011920929,2.558
+55,wiki,6,name, Britain and the United,1,0.75,1.667
+55,wiki,7,name, States. Satō,1,0.699999988079071,4.659
+55,wiki,8,name, Tetsutarō,1,0.699999988079071,3.944
+55,wiki,9,name,", a Japanese Navy",1,0.699999988079071,3.741
+55,wiki,10,prose, admiral and military,1,0.699999988079071,3.175
+55,wiki,11,prose," theorist, speculated",1,0.8500000238418579,4.196
+55,wiki,12,prose, that conflict would inevitably,1,0.75,5.338
+55,wiki,13,name, arise between Japan and,1,0.800000011920929,1.482
+55,wiki,14,prose, at least one of,1,0.8500000238418579,3.068
+55,wiki,15,prose, its two main rivals,1,0.75,2.551
+55,wiki,16,prose,. To that end,1,0.800000011920929,3.045
+55,wiki,17,prose,", he called for",1,0.75,2.115
+55,wiki,18,name, the Japanese Navy to,1,0.800000011920929,1.705
+55,wiki,19,prose, maintain a fleet with,1,0.75,4.686
+55,wiki,20,number, at least 70,1,0.8999999761581421,3.052
+55,wiki,21,prose,% as many capital,1,0.800000011920929,5.714
+55,wiki,22,prose, ships as the US,1,0.800000011920929,1.183
+55,wiki,23,name, Navy. This ratio,1,0.800000011920929,3.574
+55,wiki,24,name,", Satō theor",1,0.8500000238418579,2.889
+55,wiki,25,prose,"ized, would enable",1,0.800000011920929,1.224
+55,wiki,26,name, the Imperial Japanese Navy,1,0.8500000238418579,1.412
+55,wiki,27,prose, to defeat the US,1,0.8500000238418579,1.648
+55,wiki,28,name, Navy in one major,1,0.75,3.288
+55,wiki,29,name, battle in Japanese waters,1,0.800000011920929,4.777
+55,wiki,30,prose, in any eventual conflict,1,0.75,5.133
+55,wiki,31,prose,". Accordingly, the",1,0.800000011920929,2.928
+55,wiki,32,number, 1907 Imperial,1,0.8500000238418579,4.447
+55,wiki,33,name, Defence Policy called for,1,0.800000011920929,5.813
+55,wiki,34,prose, the construction of a,1,0.699999988079071,1.558
+55,wiki,35,prose, battle fleet of eight,1,0.8500000238418579,4.382
+55,wiki,36,prose," modern battleships,",1,0.800000011920929,2.377
+55,wiki,37,number," 20,000",1,0.800000011920929,4.395
+55,wiki,38,number, long tons (20,1,0.75,2.034
+55,wiki,39,number,",321 t)",1,0.75,3.629
+55,wiki,40,prose," each, and eight",1,0.800000011920929,2.532
+55,wiki,41,prose, modern armoured cruis,1,0.75,2.23
+55,wiki,42,number,"ers, 18",1,0.800000011920929,1.592
+55,wiki,43,number,",000 long tons",1,0.8500000238418579,0.092
+55,wiki,44,number," (18,289",1,0.8500000238418579,2.183
+55,wiki,45,prose, t) each.,1,0.75,0.298
+55,wiki,46,prose, This was the genesis,1,0.699999988079071,4.934
+55,wiki,47,prose, of the Eight-E,1,0.75,3.824
+55,wiki,48,name,"ight Fleet Program,",1,0.800000011920929,3.818
+55,wiki,49,prose, the development of a,1,0.75,4.195
+55,wiki,50,prose, cohesive battle line of,1,0.75,6.303
+55,wiki,51,prose, sixteen capital ships.,1,0.8500000238418579,3.375
+129,news,0,prose,One day after placing,1,0.8500000238418579,7.758
+129,news,1,prose, a waiver claim on,1,0.8500000238418579,5.086
+129,news,2,name, troubled cornerback Derek Ross,1,0.800000011920929,10.687
+129,news,3,name,", the Saints did",1,0.75,3.902
+129,news,4,prose, an about-face and,1,0.6499999761581421,1.863
+129,news,5,name, released the former Ohio,1,0.75,4.744
+129,news,6,name, State standout after he,1,0.699999988079071,2.747
+129,news,7,prose, missed a scheduled flight,1,0.800000011920929,5.97
+129,news,8,name, to New Orleans on,1,0.800000011920929,1.498
+35,wiki,0,name,During the Kan ',1,0.699999988079071,11.921
+35,wiki,1,prose,ei era of the,1,0.800000011920929,4.841
+35,wiki,2,name, Edo period (,1,0.75,1.431
+35,wiki,3,number,1624 – ,1,0.800000011920929,3.167
+35,wiki,4,number,"1643), Sh",1,0.8500000238418579,4.102
+35,wiki,5,name,ào Chuán (,1,0.800000011920929,9.146
+35,wiki,6,prose,邵傳),1,0.699999988079071,3.474
+35,wiki,7,name, of the Ming Dynasty,1,0.949999988079071,3.74
+35,wiki,8,name,'s Collective Commentary on,1,0.800000011920929,9.149
+35,wiki,9,name, Du Fu's L,1,0.699999988079071,6.11
+35,wiki,10,name,ǜshi (,1,0.800000011920929,5.6
+35,wiki,11,prose,杜律集解,0,0.0,12.878
+35,wiki,12,name,", Toritsu Sh",1,0.800000011920929,8.375
+35,wiki,13,name,ikkai) was,1,0.800000011920929,4.081
+35,wiki,14,name," imported into Japan,",1,0.75,4.299
+35,wiki,15,prose, and it gained explosive,1,0.75,6.738
+35,wiki,16,name, popularity in Confuc,1,0.800000011920929,3.3
+35,wiki,17,name,ian scholars and ch,1,0.8500000238418579,6.023
+35,wiki,18,prose,ōnin (town,1,0.800000011920929,3.426
+35,wiki,19,prose,speople) class,1,0.75,4.433
+35,wiki,20,prose,. The commentary established,1,0.800000011920929,4.818
+35,wiki,21,name, Du Fu's fame,1,0.6499999761581421,3.591
+35,wiki,22,prose, as the highest of,1,0.800000011920929,3.801
+35,wiki,23,prose, all poets; for,1,0.800000011920929,4.493
+35,wiki,24,name," instance, Hayashi",1,0.8999999761581421,4.208
+35,wiki,25,name," Shunsai,",1,0.75,4.168
+35,wiki,26,name, a notable Confuc,1,0.800000011920929,2.854
+35,wiki,27,name,"ian scholar, commented",1,0.800000011920929,1.862
+35,wiki,28,name, in Vol. ,1,0.75,4.992
+35,wiki,29,number,37 of Gah,1,0.699999988079071,6.497
+35,wiki,30,name,ō Bunshū,1,0.75,2.403
+35,wiki,31,name, that Zǐmě,1,0.15000000596046448,9.174
+35,wiki,32,name,i [Du Fu,1,0.800000011920929,3.764
+35,wiki,33,prose,] was the very,1,0.800000011920929,3.278
+35,wiki,34,prose, best poet in history,1,0.8500000238418579,3.206
+35,wiki,35,name, and praised Shào,1,0.75,3.541
+35,wiki,36,name, Chuán's commentary,1,0.699999988079071,0.764
+35,wiki,37,prose, for its simplicity and,1,0.8500000238418579,3.526
+35,wiki,38,prose," readability, while he",1,0.800000011920929,5.134
+35,wiki,39,prose, criticized old commentaries,1,0.699999988079071,4.604
+35,wiki,40,name, during the Yuan Dynasty,1,0.8999999761581421,5.879
+35,wiki,41,prose, were too unfathom,1,0.75,7.266
+35,wiki,42,prose,able. Matsuo,1,0.699999988079071,4.596
+35,wiki,43,name," Bashō, the",1,0.699999988079071,1.588
+35,wiki,44,prose, greatest haiku poet,1,0.800000011920929,2.551
+35,wiki,45,prose,", was also strongly",1,0.699999988079071,3.447
+35,wiki,46,name, influenced by Du Fu,1,0.75,1.347
+35,wiki,47,name,; in Oku,1,0.75,5.019
+35,wiki,48,name, no Hosomichi,1,0.699999988079071,0.099
+35,wiki,49,prose,", his masterpiece,",1,0.75,2.962
+35,wiki,50,prose, he cites the first,1,0.75,4.241
+35,wiki,51,prose, two lines of A,1,0.800000011920929,3.742
+35,wiki,52,name, Spring View (春,1,0.75,6.836
+35,wiki,53,prose,望) before a,1,0.8500000238418579,6.06
+35,wiki,54,prose, haiku as its,1,0.75,4.406
+35,wiki,55,prose, introduction and also many,1,0.75,6.847
+35,wiki,56,prose, of his other ha,1,0.699999988079071,1.727
+35,wiki,57,prose,iku have similar wording,1,0.75,4.292
+35,wiki,58,prose, and themes. It,1,0.800000011920929,3.834
+35,wiki,59,prose, is said that when,1,0.800000011920929,2.101
+35,wiki,60,name, he died in Osaka,1,0.6499999761581421,4.991
+35,wiki,61,prose, during a long travel,1,0.75,6.499
+35,wiki,62,prose,", a copy of",1,0.800000011920929,3.602
+35,wiki,63,name, Du Fu's poetry,1,0.75,2.446
+35,wiki,64,prose, was found with him,1,0.8500000238418579,2.438
+35,wiki,65,prose, as one of a,1,0.800000011920929,5.569
+35,wiki,66,prose, few precious items which,1,0.800000011920929,4.347
+35,wiki,67,prose, he was able to,1,0.800000011920929,2.82
+72,news,0,prose,Apparel retailers are,1,0.699999988079071,7.444
+72,news,1,prose, hoping their back-to,1,0.800000011920929,6.145
+72,news,2,prose,-school fashions,1,0.699999988079071,1.899
+72,news,3,prose, will make the grade,1,0.699999988079071,2.822
+72,news,4,prose, among style-conscious teens,1,0.800000011920929,5.841
+72,news,5,prose, and young adults this,1,0.8500000238418579,2.367
+72,news,6,prose," fall, but it",1,0.800000011920929,2.959
+72,news,7,prose, could be a tough,1,0.8999999761581421,2.18
+72,news,8,prose," sell, with students",1,0.75,4.87
+72,news,9,prose, and parents keeping a,1,0.699999988079071,4.136
+72,news,10,prose, tighter hold on their,1,0.800000011920929,3.117
+243,boilerplate,0,boilerplate,Your subscription will renew,1,0.8500000238418579,7.375
+243,boilerplate,1,boilerplate, automatically unless you cancel,1,0.8999999761581421,1.592
+243,boilerplate,2,boilerplate, before the end of,1,0.699999988079071,1.263
+243,boilerplate,3,boilerplate, the current billing period,1,0.800000011920929,1.574
+243,boilerplate,4,boilerplate,. You can manage,1,0.8500000238418579,1.564
+243,boilerplate,5,boilerplate, your subscription from your,1,0.8999999761581421,1.718
+193,news,0,name,President Bush charges into,1,0.800000011920929,11.121
+193,news,1,prose, the final runup,1,0.8500000238418579,5.594
+193,news,2,name, to the Republican National,1,0.75,2.325
+193,news,3,name, Convention with a heavy,1,0.800000011920929,3.028
+193,news,4,prose, campaign schedule in key,1,0.699999988079071,5.521
+193,news,5,prose, states he needs to,1,0.800000011920929,3.018
+193,news,6,name, carry in November.,1,0.800000011920929,2.424
+24,wiki,0,name,Du Fu's compassion,1,0.800000011920929,11.604
+24,wiki,1,prose,", for himself and",1,0.75,5.48
+24,wiki,2,prose," for others, was",1,0.75,1.669
+24,wiki,3,prose, part of his general,1,0.800000011920929,4.919
+24,wiki,4,prose, broadening of the,1,0.800000011920929,5.393
+24,wiki,5,prose, scope of poetry:,1,0.949999988079071,3.492
+24,wiki,6,prose, he devoted many works,1,0.75,6.166
+24,wiki,7,prose, to topics which had,1,0.75,4.101
+24,wiki,8,prose, previously been considered uns,1,0.800000011920929,2.953
+24,wiki,9,prose,uitable for poetic treatment,1,0.800000011920929,1.491
+24,wiki,10,name,. Zhang Jie,1,0.8500000238418579,4.923
+24,wiki,11,name, wrote that for Du,1,0.800000011920929,4.652
+24,wiki,12,name," Fu, ""everything",1,0.800000011920929,2.593
+24,wiki,13,prose, in this world is,1,0.800000011920929,2.661
+24,wiki,14,name," poetry"", Du wrote",1,0.75,7.42
+24,wiki,15,prose, extensively on subjects such,1,0.75,4.237
+24,wiki,16,prose," as domestic life,",1,0.8500000238418579,3.043
+24,wiki,17,prose," calligraphy, paintings",1,0.75,5.059
+24,wiki,18,prose,", animals, and",1,0.75,3.018
+158,news,0,name,In this predominantly Roman,1,0.800000011920929,8.99
+158,news,1,name, Catholic country where prostitution,1,0.800000011920929,4.78
+158,news,2,prose, is illegal and the,1,0.75,1.949
+158,news,3,prose, church still wields,1,0.75,5.32
+158,news,4,prose, considerable influence on the,1,0.800000011920929,2.826
+158,news,5,prose," nation's morals,",1,0.800000011920929,2.732
+158,news,6,prose, it is a brave,1,0.800000011920929,3.57
+158,news,7,prose, person who goes into,1,0.800000011920929,4.067
+158,news,8,prose, business selling sex toys,1,0.75,4.441
+204,code,0,code,def _recursive_repr,1,0.699999988079071,9.675
+204,code,1,code,"(user_function):
+   ",1,0.75,4.464
+204,code,2,code, # Decorator to,1,0.8500000238418579,4.86
+204,code,3,code, make a repr function,1,0.75,4.534
+204,code,4,code," return ""..."" for",1,0.75,6.141
+204,code,5,code," a recursive
+   ",1,0.800000011920929,3.162
+204,code,6,code," # call.
+   ",1,0.699999988079071,1.828
+204,code,7,code, repr_running = set,1,0.800000011920929,9.328
+204,code,8,code,"()
+
+    @fun",1,0.8500000238418579,2.979
+204,code,9,code,ctools.wraps,1,0.75,0.012
+204,code,10,code,"(user_function)
+   ",1,0.75,0.012
+204,code,11,code," def wrapper(self):
+",1,0.800000011920929,1.594
+204,code,12,code,        key = id,1,0.75,3.48
+204,code,13,code,"(self), _thread",1,0.6000000238418579,7.953
+204,code,14,code,".get_ident()
+       ",1,0.800000011920929,1.049
+204,code,15,code, if key in repr,1,0.8999999761581421,0.366
+204,code,16,code,"_running:
+            return",1,0.800000011920929,0.095
+204,code,17,code," '...'
+        repr",1,0.75,1.759
+204,code,18,code,"_running.add(key)
+",1,0.699999988079071,0.154
+204,code,19,code,"        try:
+           ",1,0.75,0.924
+204,code,20,code, result = user_function,1,0.699999988079071,0.554
+204,code,21,code,"(self)
+        finally",1,0.800000011920929,0.339
+204,code,22,code,":
+            repr_running",1,0.75,0.132
+204,code,23,code,".discard(key)
+",1,0.800000011920929,0.516
+204,code,24,code,"        return result
+",1,0.75,0.72
+64,news,0,prose,"TORONTO,",1,0.75,4.135
+64,news,1,name, Canada -- A second,1,0.800000011920929,5.774
+64,news,2,prose, team of rockete,1,0.699999988079071,7.627
+64,news,3,prose,ers competing for the,1,0.699999988079071,4.001
+64,news,4,number, $10 million Ans,1,0.75,2.196
+64,news,5,name,"ari X Prize,",1,0.699999988079071,1.203
+64,news,6,prose, a contest for privately,1,0.75,4.137
+64,news,7,prose, funded suborbital,1,0.75,1.225
+64,news,8,prose," space flight, has",1,0.699999988079071,1.678
+64,news,9,prose, officially announced the first,1,0.949999988079071,5.122
+64,news,10,prose, launch date for its,1,0.800000011920929,2.537
+136,news,0,name,The Chicago Bears agreed,1,0.8500000238418579,6.981
+136,news,1,name, Saturday to trade receiver,1,0.800000011920929,4.88
+136,news,2,name, Marty Booker to the,1,0.800000011920929,3.081
+136,news,3,name, Miami Dolphins for unsigned,1,0.6499999761581421,5.051
+136,news,4,name, Adewale O,1,0.699999988079071,6.531
+136,news,5,name,gunleye #,1,0.800000011920929,4.405
+136,news,6,number,151; if the,1,0.699999988079071,10.009
+136,news,7,name, Bears can reach a,1,0.8500000238418579,3.49
+136,news,8,prose, contract agreement with the,1,0.800000011920929,2.191
+136,news,9,name, Pro Bowl defensive end,1,0.8999999761581421,1.883
+136,news,10,prose,", a source close",1,0.75,4.066
+136,news,11,prose, to the negotiations said,1,0.75,1.58
+180,news,0,name,Goaltender Kevin,1,0.699999988079071,7.578
+180,news,1,name, Weekes signed Thursday,1,0.699999988079071,6.906
+180,news,2,name, with the New York,1,0.800000011920929,1.744
+180,news,3,name," Rangers, who expect",1,0.800000011920929,3.841
+180,news,4,prose, the unrestricted free agent,1,0.800000011920929,3.6
+180,news,5,prose, to compete for the,1,0.699999988079071,1.359
+180,news,6,number, No. 1,1,0.8500000238418579,1.284
+180,news,7,name, job with Mike Dun,1,0.699999988079071,3.45
+207,code,0,code,class _Dataclass,1,0.75,9.251
+207,code,1,code,"Params:
+    __",1,0.75,4.568
+207,code,2,code,slots__ = (',1,0.8999999761581421,0.844
+207,code,3,code,"init',
+                 '",1,0.699999988079071,4.375
+207,code,4,code,"repr',
+                 '",1,0.8500000238418579,2.448
+207,code,5,code,"eq',
+                 '",1,0.699999988079071,1.746
+207,code,6,code,"order',
+                 '",1,0.800000011920929,2.514
+207,code,7,code,"unsafe_hash',
+                ",1,0.75,4.192
+207,code,8,code," 'frozen',
+",1,0.800000011920929,2.081
+207,code,9,code,                'match_args,1,0.800000011920929,5.276
+207,code,10,code,"',
+                 'kw",1,0.75,2.271
+207,code,11,code,"_only',
+                 '",1,0.75,0.554
+207,code,12,code,"slots',
+                 '",1,0.8500000238418579,2.982
+207,code,13,code,"weakref_slot',
+",1,0.699999988079071,4.484
+207,code,14,code,"                 )
+
+    def",1,0.800000011920929,1.953
+207,code,15,code, __init__(self,1,0.800000011920929,0.144
+207,code,16,code,",
+                 init,",1,0.8500000238418579,2.668
+207,code,17,code," repr, eq,",1,0.75,0.853
+207,code,18,code," order, unsafe_hash",1,0.800000011920929,0.096
+207,code,19,code,", frozen,
+                ",1,0.8500000238418579,0.792
+207,code,20,code," match_args, kw",1,0.75,0.128
+207,code,21,code,"_only, slots,",1,0.75,0.059
+207,code,22,code," weakref_slot):
+",1,0.75,0.178
+207,code,23,code,        self.init =,1,0.800000011920929,0.131
+207,code,24,code," init
+        self",1,0.75,0.024
+207,code,25,code,.repr = repr,1,0.75,0.031
+207,code,26,code,"
+        self.eq",1,0.8500000238418579,0.013
+207,code,27,code," = eq
+       ",1,0.75,0.004
+207,code,28,code, self.order = order,1,0.75,0.007
+207,code,29,code,"
+        self.un",1,0.800000011920929,0.126
+207,code,30,code,safe_hash = unsafe,1,0.8999999761581421,0.003
+207,code,31,code,"_hash
+        self",1,0.75,0.002
+207,code,32,code,.frozen = frozen,1,0.800000011920929,0.005
+207,code,33,code,"
+        self.match",1,0.8500000238418579,0.006
+207,code,34,code,_args = match_args,1,0.699999988079071,0.006
+207,code,35,code,"
+        self.k",1,0.800000011920929,0.012
+207,code,36,code,w_only = kw,1,0.800000011920929,0.0
+207,code,37,code,"_only
+        self",1,0.800000011920929,0.002
+207,code,38,code,.slots = slots,1,0.699999988079071,0.008
+207,code,39,code,"
+        self.",1,0.699999988079071,0.022
+207,code,40,code,weakref_slot =,1,0.75,0.001
+207,code,41,code," weakref_slot
+
+",1,0.6499999761581421,0.321
+207,code,42,code,    def __repr,1,0.800000011920929,0.754
+207,code,43,code,"__(self):
+       ",1,0.800000011920929,0.042
+207,code,44,code, return ('_Data,1,0.75,2.945
+207,code,45,code,"classParams('
+",1,0.699999988079071,1.154
+207,code,46,code,                f'init,1,0.75,0.671
+207,code,47,code,={self.init!,0,0.0,0.492
+207,code,48,code,"r},'
+               ",1,0.800000011920929,0.64
+207,code,49,code, f'repr={,1,0.6000000238418579,0.096
+207,code,50,code,self.repr!,0,0.0,0.05
+207,code,51,code,"r},'
+               ",1,0.75,0.01
+207,code,52,code, f'eq={,1,0.75,0.01
+207,code,53,code,self.eq!r,0,0.0,0.067
+207,code,54,code,"},'
+                f",1,0.75,0.006
+207,code,55,code,'order={self.order,0,0.0,0.057
+207,code,56,code,"!r},'
+",0,0.0,0.051
+207,code,57,code,                f'unsafe,1,0.800000011920929,0.195
+207,code,58,code,_hash={self.un,1,0.800000011920929,0.006
+207,code,59,code,safe_hash!r,0,0.0,0.005
+207,code,60,code,"},'
+                f",1,0.75,0.009
+207,code,61,code,'frozen={,1,0.699999988079071,0.018
+207,code,62,code,self.frozen!,0,0.0,0.01
+207,code,63,code,"r},'
+               ",1,0.8500000238418579,0.017
+207,code,64,code, f'match_args,1,0.6499999761581421,0.242
+207,code,65,code,={self.match_args,1,0.75,0.005
+207,code,66,code,"!r},'
+",0,0.0,0.023
+207,code,67,code,                f'kw,1,0.699999988079071,0.009
+207,code,68,code,_only={self.k,1,0.699999988079071,0.002
+207,code,69,code,w_only!r,0,0.0,0.007
+207,code,70,code,"},'
+                f",1,0.699999988079071,0.011
+207,code,71,code,'slots={self,1,0.6000000238418579,0.062
+207,code,72,code,.slots!r,0,0.0,0.018
+207,code,73,code,"},'
+                f",1,0.800000011920929,0.014
+207,code,74,code,'weakref_slot,1,0.699999988079071,0.01
+207,code,75,code,={self.weak,1,0.800000011920929,0.005
+207,code,76,code,ref_slot!r,0,0.0,0.015
+207,code,77,code,"}'
+                ')')
+
+
+",1,0.800000011920929,1.898
+207,code,78,code,# This function is,1,0.699999988079071,4.232
+207,code,79,code, used instead of exposing,1,0.800000011920929,6.526
+207,code,80,code," Field creation directly,
+",1,0.75,9.036
+207,code,81,code,# so that a,1,0.699999988079071,2.379
+207,code,82,code, type checker can be,1,0.800000011920929,4.263
+207,code,83,code, told (via over,1,0.800000011920929,8.278
+207,code,84,code,loads) that this,1,0.800000011920929,2.185
+207,code,85,code," is a
+#",1,0.699999988079071,1.076
+207,code,86,code, function whose type depends,1,0.800000011920929,5.555
+207,code,87,code, on its parameters.,1,0.800000011920929,2.886
+154,news,0,prose,The controversy over the,1,0.75,5.588
+154,news,1,name, Vietnam war record of,1,0.75,7.979
+154,news,2,name, Democratic presidential candidate John,1,0.800000011920929,2.287
+154,news,3,name, Kerry has trained a,1,0.800000011920929,5.687
+154,news,4,prose, fresh light on one,1,0.8500000238418579,4.595
+154,news,5,prose, of that conflict's,1,0.75,4.29
+154,news,6,prose, lesser-known episodes #,1,0.6499999761581421,7.468
+154,news,7,number,151; the operations,1,0.75,8.438
+154,news,8,name," of America's """,1,0.800000011920929,3.411
+154,news,9,name,"Brown Water Navy""",1,0.75,3.735
+154,news,10,prose," in rivers, can",1,0.699999988079071,4.768
+154,news,11,prose,als and mangrove,1,0.8500000238418579,1.722
+154,news,12,prose, swamps of the,1,0.75,1.059
+154,news,13,name, Mekong Delta.,1,0.699999988079071,0.793
+37,wiki,0,prose,Other translators have placed,1,0.800000011920929,11.683
+37,wiki,1,prose, much greater weight on,1,0.8500000238418579,5.032
+37,wiki,2,prose, trying to convey a,1,0.800000011920929,6.898
+37,wiki,3,prose, sense of the poetic,1,0.8500000238418579,3.031
+37,wiki,4,name, forms used by Du,1,0.75,7.067
+37,wiki,5,name, Fu. Vikram,1,0.8500000238418579,5.938
+37,wiki,6,name, Seth in Three Chinese,1,0.800000011920929,6.586
+37,wiki,7,name, Poets uses English,1,0.699999988079071,5.326
+37,wiki,8,name,"-style rhyme schemes,",1,0.75,5.021
+37,wiki,9,name, whereas Keith Holyo,1,0.800000011920929,8.229
+37,wiki,10,name,ak in Facing the,1,0.800000011920929,4.36
+37,wiki,11,name, Moon approximates the,1,0.6499999761581421,5.245
+37,wiki,12,name, Chinese rhyme scheme;,1,0.75,4.147
+37,wiki,13,prose, both use end-st,1,0.800000011920929,5.254
+37,wiki,14,prose,opped lines and preserve,1,0.75,4.172
+37,wiki,15,prose, some degree of parallel,1,0.800000011920929,4.403
+37,wiki,16,name,ism. In The,1,0.8500000238418579,2.665
+37,wiki,17,name, Selected Poems of,1,0.800000011920929,1.964
+37,wiki,18,name," Du Fu, Burton",1,0.800000011920929,3.317
+37,wiki,19,name, Watson follows the parallel,1,0.8999999761581421,3.414
+37,wiki,20,prose,"isms quite strictly,",1,0.800000011920929,5.452
+37,wiki,21,prose, persuading the western,1,0.8500000238418579,8.697
+37,wiki,22,prose, reader to adapt to,1,0.8999999761581421,3.102
+37,wiki,23,prose, the poems rather than,1,0.800000011920929,3.767
+37,wiki,24,prose, vice versa. Similarly,1,0.8999999761581421,3.489
+37,wiki,25,prose,", he deals with",1,0.800000011920929,5.19
+37,wiki,26,prose, the allusion of,1,0.6499999761581421,4.293
+37,wiki,27,prose, the later works by,1,0.6499999761581421,5.574
+37,wiki,28,prose, combining literal translation with,1,0.8999999761581421,5.275
+79,news,0,prose,The U.K.,1,0.800000011920929,4.939
+79,news,1,prose, mobile giant wants to,1,0.800000011920929,7.633
+79,news,2,prose, find a way to,1,0.8500000238418579,3.113
+79,news,3,prose, disentagle the,1,0.699999988079071,6.616
+79,news,4,name, Czech wireless and fixed,1,0.800000011920929,10.4
+25,wiki,0,name,Du Fu's work,1,0.800000011920929,10.047
+25,wiki,1,prose, is notable above all,1,0.8500000238418579,5.521
+25,wiki,2,prose, for its range.,1,0.699999988079071,3.005
+25,wiki,3,prose, Chinese critics traditionally used,1,0.800000011920929,8.254
+25,wiki,4,prose, the term 集大,1,0.15000000596046448,6.835
+25,wiki,5,prose,成 (jíd,1,0.6499999761581421,4.374
+25,wiki,6,prose,àchéng-,1,0.800000011920929,3.338
+25,wiki,7,prose," ""complete symphony",1,0.8500000238418579,5.219
+25,wiki,8,prose,"""), a reference to",1,0.75,3.027
+25,wiki,9,name, Mencius ',1,0.75,4.225
+25,wiki,10,name, description of Confuc,1,0.75,2.905
+25,wiki,11,name,ius. Yuan Z,1,0.75,6.315
+25,wiki,12,name,hen was the first,1,0.8500000238418579,2.221
+25,wiki,13,prose, to note the breadth,1,0.800000011920929,3.534
+25,wiki,14,name, of Du Fu's,1,0.800000011920929,0.466
+25,wiki,15,prose," achievement, writing in",1,0.75,3.211
+25,wiki,16,number, 813 that his,1,0.800000011920929,4.391
+25,wiki,17,prose," predecessor, ""un",1,0.800000011920929,8.783
+25,wiki,18,prose,ited in his work,1,0.75,3.825
+25,wiki,19,prose, traits which previous men,1,0.75,9.748
+25,wiki,20,prose, had displayed only singly,1,0.699999988079071,4.546
+25,wiki,21,prose,""". He mastered all",1,0.8999999761581421,7.215
+25,wiki,22,name, the forms of Chinese,1,0.75,2.068
+25,wiki,23,prose, poetry: Chou,1,0.8500000238418579,5.019
+25,wiki,24,prose, says that in every,1,0.75,7.451
+25,wiki,25,prose," form he ""either",1,0.699999988079071,6.083
+25,wiki,26,prose, made outstanding advances or,1,0.75,4.718
+25,wiki,27,prose," contributed outstanding examples"".",1,0.800000011920929,5.961
+25,wiki,28,prose," Furthermore, his poems",1,0.75,4.021
+25,wiki,29,prose, use a wide range,1,0.8500000238418579,3.543
+25,wiki,30,prose," of registers, from",1,0.75,3.195
+25,wiki,31,prose, the direct and collo,1,0.75,3.661
+25,wiki,32,prose,quial to the,1,0.75,0.185
+25,wiki,33,prose, allusive and self,1,0.699999988079071,4.902
+25,wiki,34,prose,-consciously literary.,1,0.6000000238418579,1.642
+25,wiki,35,prose, This variety is manifested,1,0.800000011920929,5.101
+25,wiki,36,prose, even within individual works,1,0.8500000238418579,3.725
+25,wiki,37,prose,: Owen identifies the,1,0.75,9.225
+25,wiki,38,prose,", ""rapid stylist",1,0.8500000238418579,9.534
+25,wiki,39,prose,ic and thematic shifts,1,0.75,1.822
+25,wiki,40,prose,""" in poems which",1,0.75,3.596
+25,wiki,41,prose, enable the poet to,1,0.8999999761581421,5.531
+25,wiki,42,prose, represent different facets of,1,0.800000011920929,4.22
+25,wiki,43,prose," a situation, while",1,0.800000011920929,4.125
+25,wiki,44,name, Chou uses the,1,0.75,3.862
+25,wiki,45,prose," term ""juxtap",1,0.800000011920929,2.814
+25,wiki,46,prose,"osition"" as the",1,0.699999988079071,2.897
+25,wiki,47,prose, major analytical tool in,1,0.800000011920929,5.073
+25,wiki,48,prose, her work. Du,1,0.75,3.884
+25,wiki,49,name, Fu is noted for,1,0.800000011920929,2.559
+25,wiki,50,prose, having written more on,1,0.800000011920929,5.876
+25,wiki,51,prose, poetics and painting,1,0.75,6.594
+25,wiki,52,prose, than any other writer,1,0.8500000238418579,1.844
+25,wiki,53,prose, of his time.,1,0.75,1.28
+25,wiki,54,prose, He wrote eighteen poems,1,0.699999988079071,5.17
+25,wiki,55,prose," on painting alone,",1,0.800000011920929,2.049
+25,wiki,56,prose, more than any other,1,0.8500000238418579,1.922
+25,wiki,57,name, Tang poet. Du,1,0.75,3.763
+25,wiki,58,name, Fu's seemingly negative,1,0.8500000238418579,6.861
+25,wiki,59,prose, commentary on the prized,1,0.75,7.257
+25,wiki,60,name, horse paintings of Han,1,0.800000011920929,7.107
+25,wiki,61,name, Gan ignited a controversy,1,0.6499999761581421,7.284
+25,wiki,62,prose, that has persisted to,1,0.699999988079071,3.894
+25,wiki,63,prose, the present day.,1,0.75,0.541
+186,news,0,name,The United Kingdom's,1,0.75,5.437
+186,news,1,prose," advertising watchdog group,",1,0.800000011920929,7.227
+186,news,2,name, the Advertising Standards Association,1,0.699999988079071,2.112
+186,news,3,prose,", has found that",1,0.800000011920929,2.238
+186,news,4,prose, complaints lodged against a,1,0.800000011920929,5.563
+186,news,5,name, Microsoft (Nas,1,0.75,5.05
+186,news,6,name,daq: MSFT,1,0.8500000238418579,0.062
+186,news,7,prose,) magazine ad that,1,0.75,4.881
+186,news,8,name, stated that Linux was,1,0.75,4.672
+186,news,9,name, more expensive than Windows,1,0.75,3.18
+18,wiki,0,prose,"Luoyang,",1,0.800000011920929,6.39
+18,wiki,1,prose, the region of his,1,0.75,7.582
+18,wiki,2,prose," birthplace, was",1,0.800000011920929,3.308
+18,wiki,3,prose, recovered by government forces,1,0.8999999761581421,7.985
+18,wiki,4,prose, in the winter of,1,0.75,3.343
+18,wiki,5,number," 762, and",1,0.800000011920929,4.978
+18,wiki,6,prose, in the spring of,1,0.800000011920929,1.983
+18,wiki,7,number, 765 Du Fu,1,0.8500000238418579,5.276
+18,wiki,8,prose, and his family sailed,1,0.800000011920929,4.54
+18,wiki,9,name, down the Yangt,1,0.6499999761581421,1.568
+18,wiki,10,name,"ze, apparently with",1,0.800000011920929,4.373
+18,wiki,11,prose, the intention of making,1,0.8500000238418579,2.085
+18,wiki,12,prose, their way there.,1,0.75,3.457
+18,wiki,13,prose," They traveled slowly,",1,0.800000011920929,4.68
+18,wiki,14,prose, held up by his,1,0.800000011920929,6.885
+18,wiki,15,prose, ill-health (by,1,0.8500000238418579,6.204
+18,wiki,16,prose, this time he was,1,0.75,1.125
+18,wiki,17,prose, suffering from poor eyes,1,0.800000011920929,3.508
+18,wiki,18,prose,"ight, deafness",1,0.800000011920929,1.81
+18,wiki,19,prose, and general old age,1,0.75,4.257
+18,wiki,20,prose, in addition to his,1,0.8500000238418579,3.499
+18,wiki,21,prose, previous ailments). They,1,0.6499999761581421,3.58
+18,wiki,22,name, stayed in Kuiz,1,0.8500000238418579,5.345
+18,wiki,23,name,hou (in what,1,0.75,2.981
+18,wiki,24,name, is now Baid,1,0.75,4.553
+18,wiki,25,name,"icheng, Ch",1,0.75,2.917
+18,wiki,26,name,ongqing) at,1,0.800000011920929,2.214
+18,wiki,27,prose, the entrance to the,1,0.75,3.274
+18,wiki,28,name, Three Gorges for,1,0.75,1.948
+18,wiki,29,prose, almost two years from,1,0.8500000238418579,4.856
+18,wiki,30,number, late spring 766,1,0.800000011920929,4.111
+18,wiki,31,prose,. This period was,1,0.75,3.652
+18,wiki,32,name, Du Fu's last,1,0.8500000238418579,3.605
+18,wiki,33,prose," great poetic flowering,",1,0.75,4.676
+18,wiki,34,prose, and here he wrote,1,0.800000011920929,2.957
+18,wiki,35,number, 400 poems in,1,0.800000011920929,4.64
+18,wiki,36,prose," his dense, late",1,0.75,7.67
+18,wiki,37,prose, style. In autumn,1,0.800000011920929,2.836
+18,wiki,38,number," 766, Bo",1,0.800000011920929,5.759
+18,wiki,39,name, Maolin became governor,1,0.8500000238418579,7.951
+18,wiki,40,prose, of the region:,1,0.75,3.572
+18,wiki,41,name, he supported Du Fu,1,0.75,2.815
+18,wiki,42,prose, financially and employed him,1,0.800000011920929,4.467
+18,wiki,43,prose, as his unofficial secretary,1,0.8500000238418579,3.236
+175,news,0,prose,The ranks of independent,1,0.8500000238418579,8.003
+175,news,1,name, voters in New Mexico,1,0.8500000238418579,4.8
+175,news,2,prose, have grown by nearly,1,0.75,2.866
+175,news,3,number," 20,000",1,0.800000011920929,1.347
+175,news,4,prose, in the last ,1,0.800000011920929,1.946
+175,news,5,number,"10 months, a",1,0.75,2.341
+175,news,6,name, prize pulling President Bush,1,0.699999988079071,13.203
+175,news,7,name, and rival John Kerry,1,0.800000011920929,3.328
+175,news,8,prose, to the state again,1,0.6499999761581421,6.278
+84,news,0,name,The Charlotte Bobcats,1,0.800000011920929,6.42
+84,news,1,name, traded center Predrag,1,0.75,7.328
+84,news,2,name, Drobnjak to,1,0.800000011920929,1.096
+84,news,3,name, the Atlanta Hawks on,1,0.75,1.717
+84,news,4,name, Monday for a second,1,0.800000011920929,2.297
+84,news,5,prose, round pick in the,1,0.75,1.335
+84,news,6,number, 2005 NBA,1,0.8500000238418579,1.502

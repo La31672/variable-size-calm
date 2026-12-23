@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 probe_err.txt
 probe_run_log.txt
+*.parquet
+phase1_out.txt
+phase1_err.txt
+phase1_test_out.txt
+phase1_test_err.txt
+diag_err.txt
+phase1_scale.pt

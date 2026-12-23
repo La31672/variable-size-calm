@@ -25,3 +25,20 @@ python -m venv .venv
 Easier text has more spare room in its vector. 84 chunks is too few to rely on; Phase 1 repeats this on 5,000+ chunks.
 
 Per-chunk scores are in `calm_probe_results.csv` and the full output is in `probe_out.txt`.
+
+## Phase 1: the effect at scale (2026-12-23, 5,532 chunks)
+
+`phase1.py` builds 5,532 English chunks (WikiText-103 test 2,636, AG News 1,307, Python stdlib code 1,382, boilerplate 207), labels each by type, and measures three versions of "spare room" against Llama 3.2 1B surprisal. Report: `phase1_report.txt`; figure: `phase1_scatter.png`; data: `phase1_results.csv`.
+
+| Spare-room measure | All | Wiki + news (prose) | Code |
+|---|---|---|---|
+| Noise margin (the original probe's measure) | +0.04 | about 0 | +0.06 |
+| Autoencoder posterior std | -0.22 (CI -0.24 to -0.19) | -0.32 (CI -0.35 to -0.29) | -0.04 |
+| Decoder logit gap | -0.18 (CI -0.21 to -0.16) | -0.23 (CI -0.26 to -0.20) | -0.02 |
+
+What this means:
+
+- **The original -0.46 does not hold up.** On real text the noise margin shows no correlation. `diag_scale.py` shows this is not caused by how the noise is scaled: the 84-chunk result came from five very different hand-picked samples and also shifts with model precision and seed (-0.37 when rerun in float32).
+- **The noise margin is a poor instrument.** 90% of chunks land on one of four values (0.70 to 0.85), probably because CALM's autoencoder is trained to make every vector robust to noise.
+- **Two finer measures do show the effect on prose**, but not on code. They were chosen after the noise margin failed, so they must be confirmed on fresh data before they count.
+- **The "numbers are hard to predict but easy to store" surprise is not confirmed** at this scale.

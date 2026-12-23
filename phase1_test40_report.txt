@@ -1,0 +1,27 @@
+Phase 1 report - 731 chunks, 40 samples
+
+Overall Spearman(surprisal, margin) = +0.056  (p = 0.13, 95% CI -0.024 to +0.131)
+Excluding chunks that fail to rebuild even without noise (14 chunks): +0.018
+Gate (clearly stronger than -0.2): FAIL
+
+source       chunks     rho  avg surprisal  avg margin   recon
+wiki            309  -0.009           4.31       0.776   99.7%
+news            207  +0.007           4.24       0.780  100.0%
+code            176  +0.115           2.38       0.709   92.6%
+boilerplate      39  -0.039           2.23       0.799  100.0%
+
+type         chunks     rho  avg surprisal  avg margin   recon
+prose           310  +0.043           4.24       0.778   99.7%
+code            176  +0.115           2.38       0.709   92.6%
+name            173  +0.005           4.49       0.773  100.0%
+boilerplate      39  -0.039           2.23       0.799  100.0%
+number           30  -0.363           3.80       0.800  100.0%
+id                3    +nan           2.46       0.800  100.0%
+
+Hard-to-predict chunks (surprisal above 5.07 bits, top quarter):
+type         chunks  avg margin
+code             25       0.764
+name             55       0.765
+prose            91       0.775
+If number/id keep a higher margin than name/prose here, storage difficulty and
+prediction difficulty really are different.
