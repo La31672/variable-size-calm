@@ -1,0 +1,18 @@
+Phase 1b confirmation - 5075 chunks, 84 documents (2503 WikiText-103 validation, 2572 CNN)
+Rules: PREREGISTRATION.md (committed before this run). 95% CIs bootstrap whole documents.
+
+PRIMARY (vae_std, both sources together)
+  H1  Spearman(surprisal, vae_std)          = -0.256  CI -0.290 to -0.222   need <= -0.20 and CI top < -0.10  ->  PASS
+  H2  partial, controlling frequency+position = -0.039  CI -0.069 to -0.008   need <= -0.10 and CI top < 0      ->  FAIL
+  Decision: H1 passes, H2 fails: the signal is mostly word frequency. Rethink what 'spare room' adds before Phase 3.
+
+SECONDARY (not deciding)
+  measure    subset        rho                CI   partial                CI
+  vae_std    all        -0.256 [-0.290, -0.222]    -0.039 [-0.069, -0.008]
+  vae_std    wiki_val   -0.276 [-0.327, -0.221]    -0.072 [-0.121, -0.022]
+  vae_std    cnn        -0.237 [-0.278, -0.198]    -0.033 [-0.063, -0.001]
+  logit_gap  all        -0.146 [-0.175, -0.116]    +0.001 [-0.030, +0.030]
+  logit_gap  wiki_val   -0.155 [-0.196, -0.114]    +0.004 [-0.032, +0.036]
+  logit_gap  cnn        -0.141 [-0.185, -0.095]    -0.015 [-0.058, +0.032]
+
+  For context: Spearman(surprisal, unigram surprisal) = +0.271, Spearman(vae_std, unigram surprisal) = -0.864

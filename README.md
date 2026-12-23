@@ -42,3 +42,14 @@ What this means:
 - **The noise margin is a poor instrument.** 90% of chunks land on one of four values (0.70 to 0.85), probably because CALM's autoencoder is trained to make every vector robust to noise.
 - **Two finer measures do show the effect on prose**, but not on code. They were chosen after the noise margin failed, so they must be confirmed on fresh data before they count.
 - **The "numbers are hard to predict but easy to store" surprise is not confirmed** at this scale.
+
+## Phase 1b: pre-registered confirmation (2026-12-23, 5,075 fresh chunks)
+
+Rules in `PREREGISTRATION.md`, committed before the run. Data: WikiText-103 validation (2,503 chunks) and CNN news (2,572 chunks). Script `confirm.py`, report `confirm_report.txt`.
+
+| Test | Result | Needed | Outcome |
+|---|---|---|---|
+| H1: Spearman(surprisal, posterior std) | -0.256 (CI -0.290 to -0.222) | <= -0.20, CI top < -0.10 | **PASS** |
+| H2: same, controlling for token frequency and position | -0.039 (CI -0.069 to -0.008) | <= -0.10, CI top < 0 | **FAIL** |
+
+**Conclusion: the prose signal is real but is almost all word frequency.** The autoencoder's posterior std tracks how common a chunk's tokens are (Spearman -0.86 with unigram surprisal). Once that is controlled for, almost nothing is left. That fits how CALM's autoencoder works: it sees each chunk alone, so the only "difficulty" it can know about is token rarity, not whether the context makes the chunk predictable. Per the pre-registered decision, rethink what "spare room" adds before Phase 3.

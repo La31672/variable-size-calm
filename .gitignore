@@ -11,3 +11,6 @@ phase1_test_out.txt
 phase1_test_err.txt
 diag_err.txt
 phase1_scale.pt
+confirm_out.txt
+confirm_err.txt
+unigram_counts.npy
