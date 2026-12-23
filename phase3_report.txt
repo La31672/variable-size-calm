@@ -1,0 +1,25 @@
+Phase 3 report - 5046 chunks, 88 documents, CALM-M with teacher forcing
+Rules: PREREGISTRATION_PHASE3.md. 95% CIs bootstrap whole documents.
+
+Sampling at temperature 1, CALM-M writes a chunk exactly right 0.5% of the time on average;
+it gets 8.8% of tokens right (median chunk 3.5%).
+Error measure: 1 - token accuracy. 'Failure' for AUROC: the harder half of chunks.
+
+Each signal vs CALM's errors (vae_std and logit_gap are negated, so for every row
+a positive number means 'harder chunk -> more errors'):
+  signal            Spearman with error             95% CI    AUROC (harder half)
+  surprisal                      +0.384  [+0.355, +0.414]                  0.679
+  unigram                        +0.412  [+0.383, +0.439]                  0.702
+  vae_std (neg)                  +0.338  [+0.305, +0.371]                  0.661
+  logit_gap (neg)                +0.113  [+0.086, +0.145]                  0.545
+  AUROC, all signals combined (logistic regression, 5-fold by document): 0.750
+  AUROC, all but surprisal:                                             0.715
+
+PRE-REGISTERED TESTS
+  H1  best single signal (unigram): Spearman with error = +0.412, CI +0.383 to +0.439   need >= +0.30 and CI bottom >= +0.25  ->  PASS
+  H2  surprisal vs error, controlling word frequency + position = +0.310, CI +0.282 to +0.340   need >= +0.10 and CI bottom > 0  ->  PASS
+  Decision: A signal predicts CALM's errors, and context adds to word frequency. A context-driven router is viable: go to Phase 4.
+
+EXPLORATORY (not pre-registered): chunks where CALM gets at least half the tokens right: 2.2%
+  chunks inside a run of >= 2 such chunks (8+ tokens): 0.2%
+  chunks inside a run of >= 4 such chunks (16+ tokens): 0.0%

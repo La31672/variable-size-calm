@@ -68,3 +68,28 @@ Rules in `PREREGISTRATION.md`, committed before the run. Data: WikiText-103 vali
 In natural text (WikiText validation + CNN), only 23 of 5,075 chunks repeat an earlier chunk on the same 4-token boundaries; those got 59% easier. That count misses repeats that fall on different boundaries.
 
 **Conclusion:** gate passed. A repeated name carries about 92% less information the second time, but a context-blind autoencoder stores it at full cost. Together with Phase 1b (the autoencoder's "difficulty" is just token rarity), this is the evidence that a context-aware autoencoder is what variable-size chunks need.
+
+## Phase 3: what predicts CALM's errors? (2026-12-23, Kaggle T4, 5,046 chunks)
+
+Rules in `PREREGISTRATION_PHASE3.md`, committed before the run. Script `phase3.py`, notebooks `phase3_kaggle.ipynb` / `phase3_colab.ipynb`, report `phase3_report.txt`.
+
+CALM-M reads the true text so far and samples each next chunk 64 times. At temperature 1 it gets a whole chunk exactly right only 0.5% of the time (consistent with the authors' Brier-4 of about 0.02), so the error measure is the share of each chunk's tokens it gets wrong.
+
+| Signal | Spearman with CALM's errors (95% CI) |
+|---|---|
+| Word rarity (unigram surprisal) | +0.41 (+0.38 to +0.44) |
+| Llama 3.2 1B surprisal (sees context) | +0.38 (+0.36 to +0.41) |
+| Autoencoder uncertainty | +0.34 (+0.31 to +0.37) |
+| Decoder logit gap | +0.11 (+0.09 to +0.15) |
+
+| Pre-registered test | Result | Outcome |
+|---|---|---|
+| H1: best signal >= +0.30 | word rarity, +0.41 (CI +0.38 to +0.44) | **PASS** |
+| H2: surprisal still predicts errors after controlling word frequency and position | +0.31 (CI +0.28 to +0.34) | **PASS** |
+
+**Conclusion:** CALM's errors are predictable, and context matters beyond word frequency: surprisal keeps a +0.31 partial correlation once rarity is controlled. Per the pre-registered decision, a context-driven router is viable; go to Phase 4.
+
+Exploratory (not pre-registered):
+- The result holds in each source: partial correlation +0.34 on WikiText, +0.27 on CNN.
+- Word rarity also predicts errors once surprisal is controlled (+0.35), so the two carry different information. The autoencoder's uncertainty adds nothing once both are known (-0.06).
+- Sampling at temperature 1, CALM-M almost never has long confident stretches: only 2.2% of chunks get at least half their tokens right, and 0.2% sit in runs of 2 or more. A router based on CALM-M's own sampled confidence would rarely choose bigger chunks, so the bigger-chunk case rests on Phase 4's own autoencoders.
