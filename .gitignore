@@ -14,3 +14,5 @@ phase1_scale.pt
 confirm_out.txt
 confirm_err.txt
 unigram_counts.npy
+phase2_out.txt
+phase2_err.txt

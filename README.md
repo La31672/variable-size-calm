@@ -53,3 +53,18 @@ Rules in `PREREGISTRATION.md`, committed before the run. Data: WikiText-103 vali
 | H2: same, controlling for token frequency and position | -0.039 (CI -0.069 to -0.008) | <= -0.10, CI top < 0 | **FAIL** |
 
 **Conclusion: the prose signal is real but is almost all word frequency.** The autoencoder's posterior std tracks how common a chunk's tokens are (Spearman -0.86 with unigram surprisal). Once that is controlled for, almost nothing is left. That fits how CALM's autoencoder works: it sees each chunk alone, so the only "difficulty" it can know about is token rarity, not whether the context makes the chunk predictable. Per the pre-registered decision, rethink what "spare room" adds before Phase 3.
+
+## Phase 2: the context-blind gap (2026-12-23)
+
+`phase2.py`, report `phase2_report.txt`. CALM's autoencoder gives identical 4-token chunks identical vectors (checked), so it spends the same room on a name the second time as the first. Llama, which sees the context, does not:
+
+| Repeated item (60 controlled texts) | 1st appearance | 2nd appearance | Drop | Easier 2nd time |
+|---|---|---|---|---|
+| Made-up names | 12.1 bits/token | 1.1 | 91% | 20 of 20 |
+| Numbers | 9.2 | 0.4 | 96% | 20 of 20 |
+| IDs | 11.5 | 1.3 | 88% | 20 of 20 |
+| **All** | **10.9** | **0.9** | **92%** | **60 of 60** |
+
+In natural text (WikiText validation + CNN), only 23 of 5,075 chunks repeat an earlier chunk on the same 4-token boundaries; those got 59% easier. That count misses repeats that fall on different boundaries.
+
+**Conclusion:** gate passed. A repeated name carries about 92% less information the second time, but a context-blind autoencoder stores it at full cost. Together with Phase 1b (the autoencoder's "difficulty" is just token rarity), this is the evidence that a context-aware autoencoder is what variable-size chunks need.

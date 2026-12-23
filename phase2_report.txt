@@ -1,0 +1,31 @@
+Phase 2 report - the context-blind gap
+
+PART A - controlled texts (60: 20 names, 20 numbers, 20 IDs, each appearing twice)
+
+kind       n  tokens  1st bits/tok  2nd bits/tok   drop  easier 2nd
+name      20     7.2         12.13          1.06    91%        100%
+number    20     5.0          9.20          0.35    96%        100%
+id        20     5.1         11.49          1.32    88%        100%
+all       60     5.8         10.94          0.91    92%        100%
+
+Across all 60, the second appearance needs 322 bits in total against 3814 the first time (92% less).
+Autoencoder check: identical 4-token chunks give identical vectors: True. So CALM spends exactly the same room on both appearances.
+
+PART B - natural repeats in fresh text (WikiText validation + CNN, from Phase 1b)
+
+23 of 5075 chunks (0.5%) repeat a 4-token chunk seen earlier in the same document.
+  all repeats                        n=  23  first 1.68  repeat 0.69 bits/token  (59% less, easier in 78%)
+  rare-token repeats (names etc.)    n=  16  first 1.75  repeat 0.69 bits/token  (60% less, easier in 81%)
+  common-token repeats               n=   7  first 1.51  repeat 0.69 bits/token  (55% less, easier in 71%)
+
+  Biggest drops:
+    ' on Shikamar'                4.47 ->  0.35 bits/token
+    " 2 Squadron's"               3.45 ->  0.17 bits/token
+    'uhns said.'                  3.29 ->  0.07 bits/token
+    '. (5 a'                      3.47 ->  0.78 bits/token
+    'esperia to New'              3.36 ->  0.83 bits/token
+    " the Duke we're"             2.36 ->  0.62 bits/token
+    ' using the death penalty'    3.47 ->  1.75 bits/token
+    ' 5 p.m'                      1.46 ->  0.59 bits/token
+
+  Note: only repeats that land on the same 4-token boundaries are found, so this undercounts real repetition.
