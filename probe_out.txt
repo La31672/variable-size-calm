@@ -1,0 +1,34 @@
+Autoencoder loaded: 4 tokens -> 128 numbers, device=cpu
+Surprisal model loaded: unsloth/Llama-3.2-1B
+
+84 chunks measured. Full results: calm_probe_results.csv
+
+sample       chunks exact recon avg margin  avg surprisal
+boilerplate      15     100.0%       0.91           1.76
+numbers          18     100.0%       0.84           3.81
+code             19     100.0%       0.86           0.84
+names            13     100.0%       0.69           5.09
+albanian         19      73.7%       0.52           3.95
+
+Most fragile chunks (least spare capacity):
+  margin  0.00  [albanian]  ' shumë për'
+  margin  0.00  [albanian]  'ë të jetë'
+  margin  0.00  [albanian]  'zitoni të'
+  margin  0.00  [albanian]  'i nëse k'
+  margin  0.00  [albanian]  ' të tjera r'
+  margin  0.55  [names]  'jirokastër'
+  margin  0.60  [names]  ' Ngozi Ok'
+  margin  0.60  [albanian]  'reth porosis'
+
+Most robust chunks (most spare capacity):
+  margin  1.05  [boilerplate]  ' do not hesitate to'
+  margin  1.00  [numbers]  '2.645751'
+  margin  1.00  [boilerplate]  ' the meantime, please'
+  margin  0.95  [code]  '\n    return out'
+  margin  0.95  [code]  ' j += 1'
+  margin  0.95  [code]  ' else:\n            out'
+  margin  0.95  [code]  ' <= b[j]:\n'
+  margin  0.95  [numbers]  ' square root of '
+
+Spearman(surprisal, margin) = -0.465  (p = 8.4e-06)
+Strongly negative = easy text has spare capacity -> evidence for variable chunk size.
