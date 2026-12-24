@@ -121,3 +121,29 @@ Caveats and secondary results:
 - Oracle variable chunking (largest K in 16/8/4 that survives; an upper bound that uses the answer) averages **12.0 tokens per vector on prose**, 3x fewer vectors than fixed K=4. On code it is 4.1, because almost nothing packs.
 - A simple rarity router (K=16 when rarity is low, else K=8) barely beats fixed K=8: 8.3-8.6 tokens per vector with about the same loss. The gap between that and the oracle's 12.0 is the router problem Phase 5 has to solve.
 - Disclosure: a smoke test of `phase4_eval.py` was run on 12 CNN/DailyMail test articles with random difficulty values before the real run. Survival rates on those articles were seen; no difficulty relationship was.
+
+## Phase 5a: can a router pick the chunk size? (2026-12-24)
+
+Rules in `PREREGISTRATION_PHASE5A.md`, committed before the CNN test spans were scored. Script `phase5a_router.py` (per-token surprisal from `token_feats.py`), report `phase5a_report.txt`. Routers choose K=16 or K=8 for each 16-token prose span, with the threshold set on WikiText so spans lost stay within fixed K=8's loss + 1 point, then frozen and applied to CNN.
+
+| Router (CNN test) | Sees | Tokens per vector | Spans lost | AUROC (K=16 survives) |
+|---|---|---|---|---|
+| Fixed K=8 | nothing | 8.0 | 4.4% | - |
+| R0 rarity rule (Phase 4) | the span | 8.3 | 4.5% | 0.68 |
+| R1 logistic, 9 text features | the span | 8.6 | 4.8% | 0.77 |
+| R2 logistic, previous span + document so far | only earlier text | 8.0 | 4.4% | 0.64 |
+| R3 exact round-trip check (= oracle) | the span, encoded and decoded | 13.2 | 4.4% | - |
+
+| Pre-registered test | Result | Outcome |
+|---|---|---|
+| H1: R1 beats R0 by >= +1.0 tokens/vector | +0.39 (CI +0.32 to +0.47) | **FAIL** |
+| H2: R2 beats fixed K=8 by >= +0.5 tokens/vector | +0.02 (CI +0.01 to +0.03) | **FAIL** |
+
+**Conclusion:** cheap predictors can't choose the chunk size. Text features rank spans reasonably (AUROC 0.77), but not precisely enough: to keep losses at K=8's level, they can only send 15% of spans to K=16, while 79% would actually survive. Earlier text says almost nothing about whether the next 16 tokens will pack (AUROC 0.64; whether the previous span survived matches the next one only 71% of the time, below the 79% base rate).
+
+What this means, per the pre-registered decision rule:
+- **Training-data segmentation:** use the exact round-trip check (encode at K=16, decode, compare; fall back to 8, then 4). It is the oracle, and it is cheap because the autoencoder is tiny next to the language model.
+- **Generation:** the chunk size can't be decided reliably ahead of time from context. The generator should either predict the length jointly with the vector (trained on round-trip labels) or propose a long chunk and fall back when the decoder is unsure (draft-and-check).
+- The strongest single feature is the rarest token in the span (weight -0.90): one rare word is enough to break a 16-token chunk.
+
+Caveats: logistic regression and default gradient boosting only; a strict loss budget (K=8 + 1 point); features from one 1B language model; prose only.

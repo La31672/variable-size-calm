@@ -1,0 +1,33 @@
+Phase 5a report - routers for K=16 vs K=8 on prose (2000 WikiText dev spans, 2016 CNN test spans)
+Rules: PREREGISTRATION_PHASE5A.md. Thresholds set on WikiText out-of-fold: spans lost <= fixed K=8 + 1 point.
+
+WikiText (development, out-of-fold):
+  router                     tokens/vector  spans lost  K=16 used   AUROC
+  fixed K=8                            8.0        6.3%         0%        
+  R0 rarity rule                       8.6        7.1%        14%   0.695
+  R1 content (logit)                   9.2        7.2%        25%   0.768
+  R1 content (hgb)                     8.4        6.6%         9%   0.749
+  R2 causal (logit)                    8.1        7.1%         3%   0.599
+  R2 causal (hgb)                      8.1        6.8%         3%   0.554
+  R3 round-trip (= oracle)            12.7        6.2%        74%
+
+CNN (test, frozen models and thresholds):
+  router                     tokens/vector  spans lost  K=16 used   AUROC
+  fixed K=8                            8.0        4.4%         0%        
+  R0 rarity rule                       8.3        4.5%         6%   0.679
+  R1 content (logit)                   8.6        4.8%        15%   0.771
+  R1 content (hgb)                     8.1        4.4%         3%   0.738
+  R2 causal (logit)                    8.0        4.4%         0%   0.643
+  R2 causal (hgb)                      8.0        4.4%         1%   0.600
+  R3 round-trip (= oracle)            13.2        4.4%        79%
+
+PRE-REGISTERED TESTS (CNN, logistic routers)
+  H1  R1 minus R0 = +0.39 tokens/vector, CI +0.32 to +0.47; spans lost 4.8% (limit 6.4%)   need >= +1.0, CI bottom > 0  ->  FAIL
+  H2  R2 minus fixed K=8 = +0.02 tokens/vector, CI +0.01 to +0.03; spans lost 4.4% (limit 6.4%)   need >= +0.5, CI bottom > 0  ->  FAIL
+
+SECONDARY (not deciding)
+  three-level 16/8/4, R1 content: CNN 8.2 tokens/vector, spans lost 3.8% (dev 9.4)
+  three-level 16/8/4, R2 causal: CNN 8.0 tokens/vector, spans lost 4.4% (dev 8.1)
+  R1 logistic weights (standardized): rar_mean -0.24, rar_max -0.90, n_rare -0.12, sur_mean -0.05, sur_max -0.04, f_digit -0.04, f_upper -0.30, f_punct +0.09, log_pos -0.00
+  R2 logistic weights (standardized): prev_rar_mean +0.04, prev_rar_max +0.01, prev_n_rare -0.06, prev_sur_mean +0.05, prev_sur_max -0.08, prev_f_digit +0.15, prev_f_upper +0.06, prev_f_punct -0.05, prev_survive_k16 -0.03, prev_survive_k8 +0.07, doc_rate16 +0.37, log_pos -0.00, first -0.15
+  CNN: span survives at K=16 exactly when the previous one did: 70.7% (base rate of survival 78.8%)
