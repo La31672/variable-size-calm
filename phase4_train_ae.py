@@ -125,7 +125,62 @@ class Autoencoder(nn.Module):
 
 # ------------------------------------------------------------------ data
 
+def tokenize_into(tok, src, column, out, pos, target, skip=None, label=""):
+    import pyarrow.parquet as pq
+    t0 = time.time()
+    for batch in pq.ParquetFile(src).iter_batches(batch_size=2000, columns=[column]):
+        texts = [t for t in batch.column(0).to_pylist() if t and not (skip and skip in t)]
+        for ids in tok(texts, add_special_tokens=False).input_ids:
+            ids = ids + [EOS]
+            n = min(len(ids), target - pos)
+            out[pos:pos + n] = ids[:n]
+            pos += n
+            if pos >= target:
+                break
+        print(f"  {label}{pos / 1e6:.0f}M tokens ({(time.time() - t0) / 60:.1f} min)", flush=True)
+        if pos >= target:
+            break
+    return pos
+
+
+def prepare_mixed(args):
+    """FineWeb-Edu plus a share of Python code (codeparrot-clean-valid), interleaved in 1M-token blocks.
+    Files carrying the Python Software Foundation licence are dropped, so standard-library code (our test spans) stays out."""
+    import urllib.request
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("cccczshao/CALM-Autoencoder")
+    target = int(args.prepare_tokens)
+    n_code = int(target * args.code_frac)
+    code = np.zeros(n_code, dtype=np.uint32)
+    got = 0
+    for i, url in enumerate(args.code_urls.split(",")):
+        f = f"/tmp/code_{i}.parquet"
+        if not os.path.exists(f):
+            print(f"Downloading {url}", flush=True)
+            urllib.request.urlretrieve(url, f)
+        got = tokenize_into(tok, f, "content", code, got, n_code, skip="Python Software Foundation", label="code ")
+        if got >= n_code:
+            break
+    code = code[:got]
+    if not os.path.exists(args.corpus_file):
+        print(f"Downloading {args.corpus_url}", flush=True)
+        urllib.request.urlretrieve(args.corpus_url, args.corpus_file)
+    text = np.zeros(target - got, dtype=np.uint32)
+    nt = tokenize_into(tok, args.corpus_file, "text", text, 0, target - got, label="text ")
+    text = text[:nt]
+    rng = np.random.default_rng(0)
+    blocks = [("t", i) for i in range(0, nt, 1_000_000)] + [("c", i) for i in range(0, got, 1_000_000)]
+    order = rng.permutation(len(blocks))
+    with open(args.data, "wb") as fh:
+        for j in order:
+            kind, i = blocks[j]
+            (text if kind == "t" else code)[i:i + 1_000_000].tofile(fh)
+    print(f"Wrote {nt + got:,} tokens ({got / (nt + got):.1%} code) to {args.data}")
+
+
 def prepare(args):
+    if not os.path.exists(args.data) and args.code_frac > 0:
+        return prepare_mixed(args)
     if os.path.exists(args.data):
         n = os.path.getsize(args.data) // 4
         print(f"{args.data} already has {n:,} tokens")
@@ -290,6 +345,9 @@ def main():
     ap.add_argument("--corpus-file", default="fineweb_edu_000.parquet")
     ap.add_argument("--prepare-tokens", type=float, default=450e6)
     ap.add_argument("--prepare-only", action="store_true")
+    ap.add_argument("--code-frac", type=float, default=0.0, help="share of Python code mixed into the token file")
+    ap.add_argument("--code-urls", default="https://huggingface.co/api/datasets/codeparrot/codeparrot-clean-valid/parquet/default/train/0.parquet,"
+                                           "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean-valid/parquet/default/train/1.parquet")
     ap.add_argument("--out", default="phase4_out")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--seed", type=int, default=0)
