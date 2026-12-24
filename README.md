@@ -190,6 +190,20 @@ Rules in `PREREGISTRATION_PHASE5C.md`, committed before running. Script `phase5c
 
 **Conclusion:** errors are local: 91% of broken drafts have exactly one broken half. Drafting 16 tokens and redoing only the half the decoder is unsure about reaches 10.6 tokens per step, 2.65x fewer steps than CALM's fixed K=4, while losing only 0.3 points more spans than fixed K=8. This is the design for the prototype generator. Still unmeasured: whether a trained generator's 16-token vectors are good enough for this to hold, and text quality (BrierLM).
 
-## Phase 6: small generator pilot (running)
+## Phase 6: small generator pilot (stopped) (2026-12-24)
 
-`phase6_generator.py` trains a CALM-style generator in two modes: **fixed4** (baseline, our own K=4 autoencoder) and **draft16** (16-token draft head plus 8-token fallback head, our own K=16 and K=8 autoencoders). `run_phase6.py` trains both side by side on Kaggle's 2x T4 (`phase6_kaggle.ipynb`); `phase6_score.py` scores the result. Rules: `PREREGISTRATION_PHASE6.md` (H1: >= 10 tokens per pass at t = 0.5; H2: BrierLM >= 90% of fixed4's). CPU smoke tests on a repeated text confirm the pipeline learns and that drafting, checking and fallback work end to end; real results pending.
+`phase6_generator.py` trains a CALM-style generator from scratch in two modes, fixed4 and draft16 (`PREREGISTRATION_PHASE6.md`). CPU smoke tests on repeated text confirmed the pipeline learns and that drafting, checking and fallback work end to end. On Kaggle, the full run was stopped after about 400M tokens because its losses were barely below the level of a model that ignores context.
+
+Short tuning runs (`run_phase6_tune.py`, training data only, about 170M tokens each) measured **skill** = 1 - energy score / energy score of guessing a typical vector (0 = no context used, 1 = perfect):
+
+| Run | Skill, 8-token head | Skill, 16-token head |
+|---|---|---|
+| Pilot recipe | 0.016 | 0.010 |
+| CALM input layer, normalized latents, lr 3e-4 | 0.016 | 0.010 |
+| Released CALM-M, own head (reference, `calm_skill.py`) | 0.049 (4-token) | - |
+
+Even the fully trained CALM-M scores only 0.049, so in this latent space a model is only a little better than guessing, and small models trained for hours from scratch would give near-zero BrierLM for both fixed4 and draft16. The pre-registered Phase 6 tests were therefore not run; the design moved to Phase 7. (The token-LM sanity check ran out of GPU memory and was dropped, since the CALM-M reference answers the same question.)
+
+## Phase 7: draft heads on a frozen CALM-M (running)
+
+`phase7_heads.py`: CALM-M's transformer stays frozen; two new heads (16-token draft with our K=16 autoencoder, 8-token fallback with our K=8, about 15M parameters) are trained on its hidden states. Baseline = CALM-M itself. Rules: `PREREGISTRATION_PHASE7.md` (H1: >= 10 tokens per pass at t = 0.5; H2: BrierLM >= 90% of CALM-M's). Notebook `phase7_kaggle.ipynb`, scoring `phase7_score.py`. Results pending.
