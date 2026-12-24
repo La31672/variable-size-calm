@@ -18,3 +18,4 @@ phase2_out.txt
 phase2_err.txt
 p4eval_out.txt
 p4eval_err.txt
+phase4_out/*.pt
