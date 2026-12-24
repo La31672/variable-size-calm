@@ -144,8 +144,8 @@ def evaluate(m, heads, aes, data, args, dev):
 
 def setup(args):
     dev = args.device
-    dtype = torch.float16 if dev.startswith("cuda") else torch.float32
-    m = load_calm(args.calm_repo, dev, dtype)
+    # CALM-M overflows in float16 (all losses NaN on a T4), so it runs in float32, as in Phase 3
+    m = load_calm(args.calm_repo, dev, torch.float32)
     aes = {8: load_ae(args.ae8, 8).to(dev), 16: load_ae(args.ae16, 16).to(dev)}
     heads = Heads(m.config.hidden_size, args.head_hidden).to(dev)
     return m, aes, heads
@@ -180,6 +180,8 @@ def train(args):
             g["lr"] = lr
         x = data.train().to(dev)
         loss, parts = loss_fn(heads, m, aes, x, args.samples, amp_dtype)
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"non-finite loss at step {step}: {parts}")
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(opt)
