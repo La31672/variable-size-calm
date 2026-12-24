@@ -1,0 +1,29 @@
+Phase 5b report - draft-and-check with the own K=16 autoencoder (2000 WikiText dev, 2016 CNN test spans)
+Rules: PREREGISTRATION_PHASE5B.md. Confidence = lowest chosen-token probability over the 16 decoded tokens.
+Threshold t = 0.41 (set on WikiText: spans lost <= fixed K=8 + 1 point).
+
+  set          AUROC  tokens/step  spans lost  drafts kept  fixed K=8 lost  perfect detection
+  WikiText     0.945          8.5        7.3%          56%            6.3%               10.6
+  CNN          0.955          9.0        5.1%          61%            4.4%               11.2
+
+PRE-REGISTERED TESTS (CNN)
+  H1  AUROC = 0.955, CI 0.944 to 0.965   need >= 0.85, CI bottom >= 0.80  ->  PASS
+  H2  9.0 tokens/step, CI 8.6 to 9.4; spans lost 5.1% (limit 6.4%)   need >= 10.0, CI bottom > 8.0  ->  FAIL
+
+SECONDARY (not deciding)
+  top-2 logit gap instead of probability: AUROC CNN 0.935
+  noise 1x posterior std: K=16 drafts right 78.8%, AUROC 0.954 (CNN)
+  noise 2x posterior std: K=16 drafts right 78.2%, AUROC 0.954 (CNN)
+  noise 4x posterior std: K=16 drafts right 76.5%, AUROC 0.944 (CNN)
+  code spans: K=16 right 2.2%, AUROC 1.000
+
+EXPLORATORY: flexible chunk boundaries (not pre-registered; an upper bound like the Phase 4 oracle)
+  Chunks of 16, 8 or 4 tokens may start at any multiple of 4; dynamic programming finds the cover with
+  the fewest lost chunks, then the fewest vectors. 'Aligned' forces 16s to start at multiples of 16, 8s at 8.
+  source    mode        tokens/vector  lost chunks per 1k tokens
+  cnn       aligned              12.7                       0.09
+  cnn       flexible             13.4                       0.09
+  code      aligned               4.6                       2.91
+  code      flexible              4.7                       2.49
+  wiki_val  aligned              12.1                       0.03
+  wiki_val  flexible             12.7                       0.03

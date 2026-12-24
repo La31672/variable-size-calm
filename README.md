@@ -147,3 +147,24 @@ What this means, per the pre-registered decision rule:
 - The strongest single feature is the rarest token in the span (weight -0.90): one rare word is enough to break a 16-token chunk.
 
 Caveats: logistic regression and default gradient boosting only; a strict loss budget (K=8 + 1 point); features from one 1B language model; prose only.
+
+## Phase 5b: draft-and-check, and flexible boundaries (2026-12-24)
+
+Rules in `PREREGISTRATION_PHASE5B.md`, committed before running. Script `phase5b.py`, report `phase5b_report.txt`, data `phase5b_draft.csv`, `phase5b_flexible.csv`. The generator always drafts a 16-token vector; if the decoder's lowest token probability is below a threshold (0.41, set on WikiText), the draft is thrown away and two 8-token vectors are used. The wasted draft counts as a step.
+
+| CNN test | Result |
+|---|---|
+| Decoder confidence spots broken K=16 chunks (AUROC) | **0.955** (CI 0.944 to 0.965) |
+| Draft-and-check | **9.0 tokens per step**, 5.1% spans lost (fixed K=8: 8.0 and 4.4%) |
+| Perfect detection (upper bound for this policy) | 11.2 tokens per step |
+
+| Pre-registered test | Result | Outcome |
+|---|---|---|
+| H1: AUROC >= 0.85, CI bottom >= 0.80 | 0.955 (CI 0.944 to 0.965) | **PASS** |
+| H2: >= 10.0 tokens per step, CI bottom > 8.0 | 9.0 (CI 8.6 to 9.4) | **FAIL** |
+
+**Conclusion:** the decoder knows when it is wrong, much better than any router could guess ahead of time (0.955 vs 0.64-0.77 in Phase 5a). But with the strict loss budget, enough good drafts are thrown away, and each rejected draft costs an extra step, that the gain over fixed K=8 is only about 1 token per step. Per the decision rule: detection works, the fallback cost eats the gain; next try cheaper fallbacks (e.g. K=12, or re-encoding only the broken half) or predicting the length jointly. The 9.0 is still 2.25x fewer steps than CALM's fixed K=4 on these spans, but quality of generated text has not been measured.
+
+Secondary: adding Gaussian noise of 1-4x the encoder's own posterior std barely changes anything (the posterior std is small), so it is not a good stand-in for real generator errors; that needs a trained generator.
+
+Exploratory (not pre-registered): letting 16/8/4-token chunks start at any multiple of 4 instead of aligned positions raises the oracle from 12.1 to 12.7 tokens per vector on WikiText and 12.7 to 13.4 on CNN, with the same losses. A useful but modest gain (about 5%).
