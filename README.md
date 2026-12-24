@@ -98,7 +98,7 @@ Exploratory (not pre-registered):
 
 Rules in `PREREGISTRATION_PHASE4.md`, committed before measuring. Training: `phase4_train_ae.py` (CALM architecture, verified by `phase4_check_arch.py`: the released weights rebuild 99.97% of chunks in this code), 200M FineWeb-Edu tokens per K on Kaggle T4s. Analysis: `phase4_eval.py`, report `phase4_eval_report.txt`, data `phase4_eval_results.csv`.
 
-Training (held-out FineWeb-Edu, exact chunk reconstruction): K=8 **98.0%**, K=16 **85.0%** (`metrics_k8.json`, `metrics_k16.json`). K=4 crashed on its first step with a CUDA index error on GPU 0; it and K=2 are being retrained (`phase4b_kaggle.ipynb`).
+Training (held-out FineWeb-Edu, exact chunk reconstruction, all 200M tokens): K=2 **99.1%**, K=4 **99.0%**, K=8 **98.0%**, K=16 **85.0%** (`metrics_k*.json`). The first K=4 run crashed on its first step with a CUDA index error on GPU 0; K=2 and K=4 were rerun with token-id checks (`phase4b_kaggle.ipynb`, 220 and 226 min). Span-survival numbers for our own K=2 and K=4 are still to be added; the table below uses the released K=4 as reference.
 
 Evaluation on 4,618 unseen 16-token spans (a span survives if all its pieces rebuild exactly):
 
@@ -186,3 +186,7 @@ Rules in `PREREGISTRATION_PHASE5C.md`, committed before running. Script `phase5c
 | H2: beats whole-draft fallback by >= +0.5 | +1.62 (CI +1.51 to +1.70) | **PASS** |
 
 **Conclusion:** errors are local: 91% of broken drafts have exactly one broken half. Drafting 16 tokens and redoing only the half the decoder is unsure about reaches 10.6 tokens per step, 2.65x fewer steps than CALM's fixed K=4, while losing only 0.3 points more spans than fixed K=8. This is the design for the prototype generator. Still unmeasured: whether a trained generator's 16-token vectors are good enough for this to hold, and text quality (BrierLM).
+
+## Phase 6: small generator pilot (running)
+
+`phase6_generator.py` trains a CALM-style generator in two modes: **fixed4** (baseline, our own K=4 autoencoder) and **draft16** (16-token draft head plus 8-token fallback head, our own K=16 and K=8 autoencoders). `run_phase6.py` trains both side by side on Kaggle's 2x T4 (`phase6_kaggle.ipynb`); `phase6_score.py` scores the result. Rules: `PREREGISTRATION_PHASE6.md` (H1: >= 10 tokens per pass at t = 0.5; H2: BrierLM >= 90% of fixed4's). CPU smoke tests on a repeated text confirm the pipeline learns and that drafting, checking and fallback work end to end; real results pending.
