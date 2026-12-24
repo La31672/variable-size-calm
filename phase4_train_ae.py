@@ -165,6 +165,11 @@ class Batches:
     def __init__(self, path, k, chunks_per_batch, seed):
         self.data = np.memmap(path, dtype=np.uint32, mode="r")
         self.train_end = len(self.data) - min(VAL_TOKENS, len(self.data) // 10)
+        # sanity check: every token id must fit the vocabulary (a bad id crashes the GPU with an unclear error)
+        top = max(int(self.data[i:i + 50_000_000].max()) for i in range(0, len(self.data), 50_000_000))
+        if top >= VOCAB:
+            raise ValueError(f"token file {path} contains id {top} >= vocabulary size {VOCAB}")
+        print(f"Token file checked: {len(self.data):,} tokens, largest id {top}", flush=True)
         self.k, self.n = k, chunks_per_batch
         self.rng = np.random.default_rng(seed)
 
@@ -231,7 +236,10 @@ def train(args):
             g["lr"] = lr
         opt.zero_grad(set_to_none=True)
         for _ in range(args.accum):
-            x = data.train().to(dev, non_blocking=True)
+            x = data.train()
+            if int(x.max()) >= VOCAB or int(x.min()) < 0:
+                raise ValueError(f"bad token id in batch at step {step}: min {int(x.min())}, max {int(x.max())}")
+            x = x.to(dev, non_blocking=True)
             with torch.autocast(dev.split(":")[0], dtype=amp_dtype, enabled=use_amp):
                 loss, ce, kl, acc = model.loss(x)
             scaler.scale(loss / args.accum).backward()
