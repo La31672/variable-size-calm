@@ -3,7 +3,6 @@ import sys, numpy as np, pandas as pd, torch
 from transformers import AutoModelForCausalLM
 d = pd.read_csv(sys.argv[1])
 lm = AutoModelForCausalLM.from_pretrained("unsloth/Llama-3.2-1B", torch_dtype=torch.float32).eval()
-torch.set_num_threads(2)
 out = {}
 for k, (doc, g) in enumerate(d.sort_values(["doc", "span_index"]).groupby("doc", sort=False)):
     ids = [int(t) for s in g.token_ids for t in s.split()]
