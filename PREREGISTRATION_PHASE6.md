@@ -9,8 +9,11 @@ Kaggle GPUs; if it works, the same rules are reused for a larger rented-GPU run.
 parallel for the same wall-clock time (`--hours 9`), same backbone (512-dim, 8 layers),
 same data (the Phase 4 FineWeb-Edu token file), same context (512 tokens).
 
-- **fixed4:** CALM baseline, one 4-token latent per step. Uses the *released* CALM K=4
-  autoencoder (trained on about 75x more data than ours), which favours the baseline.
+- **fixed4:** CALM baseline, one 4-token latent per step. Uses our *own* K=4 autoencoder
+  (99.0% validation reconstruction), trained on the same 200M tokens as our K=8 and K=16,
+  so all autoencoders have the same training budget. (Amended before the run: the first
+  version of this file used CALM's released K=4 autoencoder; the notebook falls back to it
+  only if our own `ae_k4.pt` is not attached.)
 - **draft16:** backbone over 8-token chunks with a 16-token head (draft) and an 8-token head
   (fallback), using our own K=16 and K=8 autoencoders. Each 8-token half of a draft whose
   lowest token probability is below t is not used (first half: replaced by the 8-token head
@@ -36,13 +39,13 @@ the same model a fixed K=8 generator); token accuracy; training losses.
 ## Caveats known in advance
 
 Small models (about 30M trainable parameters) and short training, so absolute BrierLM will
-be far below CALM-M's. The baseline's autoencoder is stronger than ours. The pilot tests
+be far below CALM-M's. The pilot tests
 whether draft-and-check keeps its speed and quality relative to fixed K=4 when the vectors
 come from a generator, not whether it beats published numbers.
 
 ## What each outcome means
 
-- Both pass: scale up the same comparison on a rented GPU (and with our own K=4 baseline).
+- Both pass: scale up the same comparison on a rented GPU.
 - H1 pass, H2 fail: generated 16-token vectors lose quality; try a higher t, a bigger
   head, or train longer before scaling.
 - H1 fail: generated drafts are rarely confident; the decoder-confidence check does not
