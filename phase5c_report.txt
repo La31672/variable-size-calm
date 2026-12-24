@@ -1,0 +1,18 @@
+Phase 5c report - per-half fallback (rules: PREREGISTRATION_PHASE5C.md)
+Threshold t = 0.49 (set on WikiText: spans lost <= fixed K=8 + 1 point). Phase 5b whole-draft threshold: 0.41.
+
+  set       policy                  tokens/step  spans lost
+  WikiText  per-half (5c)                  10.2        7.3%
+            whole draft (5b)                8.5        7.4%
+            fixed K=8                       8.0        6.3%
+            per-half, perfect              12.5
+  CNN       per-half (5c)                  10.6        4.7%
+            whole draft (5b)                9.0        5.1%
+            fixed K=8                       8.0        4.4%
+            per-half, perfect              13.0
+
+PRE-REGISTERED TESTS (CNN)
+  H1  10.6 tokens/step, CI 10.2 to 11.0; spans lost 4.7% (limit 6.4%)   need >= 10.0, CI bottom > 8.0  ->  PASS
+  H2  per-half minus whole-draft = +1.62, CI +1.51 to +1.70   need >= +0.5, CI bottom > 0  ->  PASS
+
+  Secondary: of CNN drafts with an error, 91% have exactly one broken half.

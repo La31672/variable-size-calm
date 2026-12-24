@@ -168,3 +168,21 @@ Rules in `PREREGISTRATION_PHASE5B.md`, committed before running. Script `phase5b
 Secondary: adding Gaussian noise of 1-4x the encoder's own posterior std barely changes anything (the posterior std is small), so it is not a good stand-in for real generator errors; that needs a trained generator.
 
 Exploratory (not pre-registered): letting 16/8/4-token chunks start at any multiple of 4 instead of aligned positions raises the oracle from 12.1 to 12.7 tokens per vector on WikiText and 12.7 to 13.4 on CNN, with the same losses. A useful but modest gain (about 5%).
+
+## Phase 5c: redo only the broken half (2026-12-24)
+
+Rules in `PREREGISTRATION_PHASE5C.md`, committed before running. Script `phase5c.py`, report `phase5c_report.txt`. Same as 5b, but confidence is checked per 8-token half: a confident half is kept from the 16-token draft and only an unsure half is redone with one K=8 vector (2 steps instead of 3).
+
+| CNN test | Tokens per step | Spans lost |
+|---|---|---|
+| Fixed K=8 | 8.0 | 4.4% |
+| Whole-draft fallback (5b) | 9.0 | 5.1% |
+| **Per-half fallback (5c)** | **10.6** (CI 10.2 to 11.0) | 4.7% |
+| Per-half, perfect detection | 13.0 | - |
+
+| Pre-registered test | Result | Outcome |
+|---|---|---|
+| H1: >= 10.0 tokens per step, CI bottom > 8.0, loss <= K=8 + 2 points | 10.6, CI 10.2 to 11.0, 4.7% lost | **PASS** |
+| H2: beats whole-draft fallback by >= +0.5 | +1.62 (CI +1.51 to +1.70) | **PASS** |
+
+**Conclusion:** errors are local: 91% of broken drafts have exactly one broken half. Drafting 16 tokens and redoing only the half the decoder is unsure about reaches 10.6 tokens per step, 2.65x fewer steps than CALM's fixed K=4, while losing only 0.3 points more spans than fixed K=8. This is the design for the prototype generator. Still unmeasured: whether a trained generator's 16-token vectors are good enough for this to hold, and text quality (BrierLM).
