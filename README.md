@@ -98,13 +98,15 @@ Exploratory (not pre-registered):
 
 Rules in `PREREGISTRATION_PHASE4.md`, committed before measuring. Training: `phase4_train_ae.py` (CALM architecture, verified by `phase4_check_arch.py`: the released weights rebuild 99.97% of chunks in this code), 200M FineWeb-Edu tokens per K on Kaggle T4s. Analysis: `phase4_eval.py`, report `phase4_eval_report.txt`, data `phase4_eval_results.csv`.
 
-Training (held-out FineWeb-Edu, exact chunk reconstruction, all 200M tokens): K=2 **99.1%**, K=4 **99.0%**, K=8 **98.0%**, K=16 **85.0%** (`metrics_k*.json`). The first K=4 run crashed on its first step with a CUDA index error on GPU 0; K=2 and K=4 were rerun with token-id checks (`phase4b_kaggle.ipynb`, 220 and 226 min). Span-survival numbers for our own K=2 and K=4 are still to be added; the table below uses the released K=4 as reference.
+Training (held-out FineWeb-Edu, exact chunk reconstruction, all 200M tokens): K=2 **99.1%**, K=4 **99.0%**, K=8 **98.0%**, K=16 **85.0%** (`metrics_k*.json`). The first K=4 run crashed on its first step with a CUDA index error on GPU 0; K=2 and K=4 were rerun with token-id checks (`phase4b_kaggle.ipynb`, 220 and 226 min). Our own K=2 and K=4 were added to the table below on 2026-12-24.
 
 Evaluation on 4,618 unseen 16-token spans (a span survives if all its pieces rebuild exactly):
 
 | Model | WikiText | CNN | Python code | Prose, easiest 25% | Prose, hardest 25% |
 |---|---|---|---|---|---|
 | Released CALM K=4 (reference, ~75x more data) | 100.0% | 99.9% | 95.3% | 99.8% | 100.0% |
+| Ours, K=2 | 99.0% | 99.4% | 16.1% | 99.1% | 99.1% |
+| Ours, K=4 | 95.6% | 97.6% | 3.3% | 97.4% | 95.2% |
 | Ours, K=8 | 93.7% | 95.6% | 3.3% | 96.2% | 92.7% |
 | Ours, K=16 | 74.5% | 78.8% | 2.2% | 79.7% | 67.9% |
 
@@ -116,7 +118,8 @@ Evaluation on 4,618 unseen 16-token spans (a span survives if all its pieces reb
 **Conclusion:** easy prose survives 16-token packing more often than hard prose, so the gate passes. As predicted, the difference is all word rarity, not context: a context-free autoencoder cannot use context. Per the decision rule, go to Phase 5.
 
 Caveats and secondary results:
-- **Code fails almost completely** at K=8 and 16 (2-3% of spans), while the released K=4 handles it (95%). Our training corpus, FineWeb-Edu, contains very little code. This is a training-data limit, not evidence about code itself; retraining with code in the mix is needed before saying anything about code.
+- **Code fails almost completely** at K=8 and 16 (2-3% of spans), and also for our own K=4 (3.3%) and largely for K=2 (16%), while the released K=4 handles it (95%). Since even our K=4 fails, the cause is the training data (FineWeb-Edu has very little code), not chunk size. Retraining with code in the mix is needed before saying anything about code.
+- **On prose, K=8 costs little against our own K=4** (93.7/95.6% vs 95.6/97.6% on WikiText/CNN, about 2 points); the big drop comes at K=16. Note that our own K=4 already loses 2-4% of prose spans, so the 'spans lost' numbers in Phase 5 are best compared with fixed K=8 or our own K=4, not with the released K=4.
 - The H1 margin is modest: +11.8 points against a +10 threshold, with a CI lower bound of +7.0 (the rule only required it to be above 0).
 - Oracle variable chunking (largest K in 16/8/4 that survives; an upper bound that uses the answer) averages **12.0 tokens per vector on prose**, 3x fewer vectors than fixed K=4. On code it is 4.1, because almost nothing packs.
 - A simple rarity router (K=16 when rarity is low, else K=8) barely beats fixed K=8: 8.3-8.6 tokens per vector with about the same loss. The gap between that and the oracle's 12.0 is the router problem Phase 5 has to solve.
