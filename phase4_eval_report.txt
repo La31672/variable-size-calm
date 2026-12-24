@@ -1,0 +1,28 @@
+Phase 4 report - 4618 spans of 16 tokens (4016 prose, 602 code)
+Rules: PREREGISTRATION_PHASE4.md. 95% CIs bootstrap whole documents.
+ref4 = released CALM K=4 autoencoder (about 75x more training data): reference only.
+
+Share of spans that survive (all pieces rebuilt exactly):
+  model     wiki     cnn    code   prose: easiest 25%  hardest 25%
+  ref4    100.0%   99.9%   95.3%                99.8%       100.0%
+  k8       93.7%   95.6%    3.3%                96.2%        92.7%
+  k16      74.5%   78.8%    2.2%                79.7%        67.9%
+
+PRE-REGISTERED TESTS (K=16, prose)
+  H1  easiest minus hardest quarter = +11.8 points, CI +7.0 to +16.3   need >= +10 and CI bottom > 0  ->  PASS
+  H2  surprisal vs failure, controlling rarity + position = +0.008, CI -0.033 to +0.046   predicted inside (-0.10, +0.10)  ->  SUPPORTED
+      (without controls: surprisal vs failure +0.101, rarity vs failure +0.263)
+  Decision: easy text packs into 16-token chunks more often than hard text. Go to Phase 5.
+
+SECONDARY (not deciding)
+  ref4: easiest minus hardest = -0.2 points (CI -0.5 to +0.0); partial surprisal|rarity = -0.045 (CI -0.071 to -0.001)
+  k8: easiest minus hardest = +3.5 points (CI +1.5 to +5.6); partial surprisal|rarity = +0.005 (CI -0.033 to +0.038)
+
+  Oracle variable chunking (largest K in 16/8/4 that survives; K=4 from ref4; upper bound):
+    prose  12.0 tokens per vector on average (fixed K=4: 4.0); 16: 77%, 8: 18%, 4: 5% (of which fail even at 4: 0.1%)
+    code   4.1 tokens per vector on average (fixed K=4: 4.0); 16: 2%, 8: 1%, 4: 97% (of which fail even at 4: 4.7%)
+
+  Rarity router (K=16 if rarity < 9.76 bits else K=8; threshold chosen on WikiText so its
+  error is at most fixed K=8's + 1 point):
+    WikiText: 8.6 tokens/vector, K=16 for 14% of spans, spans lost 7.1% (fixed K=8: 6.3%)
+    CNN (unseen): 8.3 tokens/vector, K=16 for 6% of spans, spans lost 4.5% (fixed K=8: 4.4%)

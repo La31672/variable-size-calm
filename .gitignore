@@ -16,3 +16,5 @@ confirm_err.txt
 unigram_counts.npy
 phase2_out.txt
 phase2_err.txt
+p4eval_out.txt
+p4eval_err.txt

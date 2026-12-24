@@ -93,3 +93,31 @@ Exploratory (not pre-registered):
 - The result holds in each source: partial correlation +0.34 on WikiText, +0.27 on CNN.
 - Word rarity also predicts errors once surprisal is controlled (+0.35), so the two carry different information. The autoencoder's uncertainty adds nothing once both are known (-0.06).
 - Sampling at temperature 1, CALM-M almost never has long confident stretches: only 2.2% of chunks get at least half their tokens right, and 0.2% sit in runs of 2 or more. A router based on CALM-M's own sampled confidence would rarely choose bigger chunks, so the bigger-chunk case rests on Phase 4's own autoencoders.
+
+## Phase 4: does easy text pack into bigger chunks? (2026-12-24)
+
+Rules in `PREREGISTRATION_PHASE4.md`, committed before measuring. Training: `phase4_train_ae.py` (CALM architecture, verified by `phase4_check_arch.py`: the released weights rebuild 99.97% of chunks in this code), 200M FineWeb-Edu tokens per K on Kaggle T4s. Analysis: `phase4_eval.py`, report `phase4_eval_report.txt`, data `phase4_eval_results.csv`.
+
+Training (held-out FineWeb-Edu, exact chunk reconstruction): K=8 **98.0%**, K=16 **85.0%** (`metrics_k8.json`, `metrics_k16.json`). K=4 crashed on its first step with a CUDA index error on GPU 0; it and K=2 are being retrained (`phase4b_kaggle.ipynb`).
+
+Evaluation on 4,618 unseen 16-token spans (a span survives if all its pieces rebuild exactly):
+
+| Model | WikiText | CNN | Python code | Prose, easiest 25% | Prose, hardest 25% |
+|---|---|---|---|---|---|
+| Released CALM K=4 (reference, ~75x more data) | 100.0% | 99.9% | 95.3% | 99.8% | 100.0% |
+| Ours, K=8 | 93.7% | 95.6% | 3.3% | 96.2% | 92.7% |
+| Ours, K=16 | 74.5% | 78.8% | 2.2% | 79.7% | 67.9% |
+
+| Pre-registered test (K=16, prose) | Result | Outcome |
+|---|---|---|
+| H1: easiest minus hardest quarter >= +10 points | +11.8 (CI +7.0 to +16.3) | **PASS** |
+| H2: surprisal vs failure after controlling rarity, inside (-0.10, +0.10) | +0.008 (CI -0.033 to +0.046) | **SUPPORTED** |
+
+**Conclusion:** easy prose survives 16-token packing more often than hard prose, so the gate passes. As predicted, the difference is all word rarity, not context: a context-free autoencoder cannot use context. Per the decision rule, go to Phase 5.
+
+Caveats and secondary results:
+- **Code fails almost completely** at K=8 and 16 (2-3% of spans), while the released K=4 handles it (95%). Our training corpus, FineWeb-Edu, contains very little code. This is a training-data limit, not evidence about code itself; retraining with code in the mix is needed before saying anything about code.
+- The H1 margin is modest: +11.8 points against a +10 threshold, with a CI lower bound of +7.0 (the rule only required it to be above 0).
+- Oracle variable chunking (largest K in 16/8/4 that survives; an upper bound that uses the answer) averages **12.0 tokens per vector on prose**, 3x fewer vectors than fixed K=4. On code it is 4.1, because almost nothing packs.
+- A simple rarity router (K=16 when rarity is low, else K=8) barely beats fixed K=8: 8.3-8.6 tokens per vector with about the same loss. The gap between that and the oracle's 12.0 is the router problem Phase 5 has to solve.
+- Disclosure: a smoke test of `phase4_eval.py` was run on 12 CNN/DailyMail test articles with random difficulty values before the real run. Survival rates on those articles were seen; no difficulty relationship was.
