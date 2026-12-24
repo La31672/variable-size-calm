@@ -110,6 +110,15 @@ def latents(ae, chunks, sample=True, scale=1.0):
     return z / scale
 
 
+@torch.no_grad()
+def skill(loss_model, z, n):
+    """1 - ES(model) / ES(guessing): the guess uses n random targets from elsewhere in the batch as its samples.
+    0 = no better than knowing what vectors look like in general; 1 = perfect. Comparable across settings."""
+    flat = z.reshape(-1, z.shape[-1])
+    guess = flat[torch.randint(0, len(flat), (*z.shape[:-1], n), device=z.device)]
+    return 1 - loss_model / energy_score(guess, z).item()
+
+
 def train_loss(gen, aes, tokens, n_samples):
     """tokens [B, T + 16]: the model reads the first T tokens; position i predicts what follows chunk i."""
     b, t16 = tokens.shape
@@ -121,13 +130,15 @@ def train_loss(gen, aes, tokens, n_samples):
     if gen.mode == "fixed4":
         with torch.no_grad():
             z = latents(aes[4], nxt(4).reshape(-1, 4), scale=gen.z_scale).view(b, p, -1)
-        return energy_score(gen.head4(h, n_samples), z), {}
+        l4 = energy_score(gen.head4(h, n_samples), z)
+        return l4, {"skill4": round(skill(l4.item(), z, n_samples), 4)}
     with torch.no_grad():
         z8 = latents(aes[8], nxt(8).reshape(-1, 8), scale=gen.z_scale8).view(b, p, -1)
         z16 = latents(aes[16], nxt(16).reshape(-1, 16), scale=gen.z_scale).view(b, p, -1)
     l8 = energy_score(gen.head8(h, n_samples), z8)
     l16 = energy_score(gen.head16(h, n_samples), z16)
-    return l8 + l16, {"es8": l8.item(), "es16": l16.item()}
+    return l8 + l16, {"es8": l8.item(), "es16": l16.item(),
+                      "skill8": round(skill(l8.item(), z8, n_samples), 4), "skill16": round(skill(l16.item(), z16, n_samples), 4)}
 
 
 # ------------------------------------------------------------------ data
