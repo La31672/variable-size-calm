@@ -77,20 +77,23 @@ def energy_score(samples, target):
 
 
 class Generator(nn.Module):
-    def __init__(self, mode, embed, d=512, layers=8, heads=8, max_chunks=256):
+    def __init__(self, mode, embed, d=512, layers=8, heads=8, max_chunks=256, calm_inp=False, head_hidden=1024):
         super().__init__()
         self.mode = mode
         self.step = 4 if mode == "fixed4" else 8                  # tokens per backbone position
         self.embed = embed                                        # frozen token embedding (from an autoencoder)
-        self.inp = nn.Linear(self.step * embed.weight.shape[1], d)
+        e = self.step * embed.weight.shape[1]
+        # CALM's embed_proj: Linear -> SiLU -> Linear -> LayerNorm (option), else one Linear (pilot default)
+        self.inp = nn.Sequential(nn.Linear(e, 2 * d), nn.SiLU(), nn.Linear(2 * d, d), nn.LayerNorm(d)) if calm_inp else nn.Linear(e, d)
+        self.register_buffer("z_scale", torch.ones(()))          # latent scale; 1 = no normalization
         self.pos = nn.Embedding(max_chunks, d)
         layer = nn.TransformerEncoderLayer(d, heads, 4 * d, dropout=0.0, activation="gelu", batch_first=True, norm_first=True)
         self.body = nn.TransformerEncoder(layer, layers)
         self.norm = nn.LayerNorm(d)
         if mode == "fixed4":
-            self.head4 = EnergyHead(d)
+            self.head4 = EnergyHead(d, hidden=head_hidden)
         else:
-            self.head8, self.head16 = EnergyHead(d), EnergyHead(d)
+            self.head8, self.head16 = EnergyHead(d, hidden=head_hidden), EnergyHead(d, hidden=head_hidden)
 
     def hidden(self, tokens):                                     # tokens [B, T] (T multiple of step) -> [B, T/step, d]
         b, t = tokens.shape
@@ -100,9 +103,11 @@ class Generator(nn.Module):
         return self.norm(self.body(x, mask=mask, is_causal=True))
 
 
-def latents(ae, chunks, sample=True):
+def latents(ae, chunks, sample=True, scale=1.0):
+    """Posterior sample (or mean), divided by `scale` so the generator works on unit-sized vectors."""
     mean, log_std = ae.encode(chunks)
-    return mean + log_std.exp() * torch.randn_like(mean) if sample else mean
+    z = mean + log_std.exp() * torch.randn_like(mean) if sample else mean
+    return z / scale
 
 
 def train_loss(gen, aes, tokens, n_samples):
@@ -115,11 +120,11 @@ def train_loss(gen, aes, tokens, n_samples):
     nxt = lambda k: tokens.unfold(1, k, s)[:, 1:p + 1]            # chunk of k tokens starting right after position i
     if gen.mode == "fixed4":
         with torch.no_grad():
-            z = latents(aes[4], nxt(4).reshape(-1, 4)).view(b, p, -1)
+            z = latents(aes[4], nxt(4).reshape(-1, 4), scale=gen.z_scale).view(b, p, -1)
         return energy_score(gen.head4(h, n_samples), z), {}
     with torch.no_grad():
-        z8 = latents(aes[8], nxt(8).reshape(-1, 8)).view(b, p, -1)
-        z16 = latents(aes[16], nxt(16).reshape(-1, 16)).view(b, p, -1)
+        z8 = latents(aes[8], nxt(8).reshape(-1, 8), scale=gen.z_scale8).view(b, p, -1)
+        z16 = latents(aes[16], nxt(16).reshape(-1, 16), scale=gen.z_scale).view(b, p, -1)
     l8 = energy_score(gen.head8(h, n_samples), z8)
     l16 = energy_score(gen.head16(h, n_samples), z16)
     return l8 + l16, {"es8": l8.item(), "es16": l16.item()}
@@ -175,10 +180,10 @@ def write16(gen, aes, prefix, t):
             keep = x.shape[1] // gen.step * gen.step
             h = gen.hidden(x[:, x.shape[1] - keep:][:, -gen.pos.num_embeddings * gen.step:])[:, -1]
             if gen.mode == "fixed4":
-                new = [decode(aes[4], gen.head4(h, 1)[:, 0])[0]]
+                new = [decode(aes[4], gen.head4(h, 1)[:, 0] * gen.z_scale)[0]]
             else:
-                tok16, c16 = decode(aes[16], gen.head16(h, 1)[:, 0])
-                tok8, _ = decode(aes[8], gen.head8(h, 1)[:, 0])
+                tok16, c16 = decode(aes[16], gen.head16(h, 1)[:, 0] * gen.z_scale)
+                tok8, _ = decode(aes[8], gen.head8(h, 1)[:, 0] * gen.z_scale8)
                 ok1 = c16[:, :8].min(-1).values >= t
                 ok2 = c16[:, 8:].min(-1).values >= t
                 new = []
@@ -251,8 +256,24 @@ def build(args, dev):
     else:
         aes[8], aes[16] = load_ae(args.ae8, 8).to(dev), load_ae(args.ae16, 16).to(dev)
         embed = aes[8].embed
-    gen = Generator(args.mode, embed, args.d, args.layers, args.heads, args.context // (4 if args.mode == "fixed4" else 8)).to(dev)
+    gen = Generator(args.mode, embed, args.d, args.layers, args.heads, args.context // (4 if args.mode == "fixed4" else 8),
+                    calm_inp=args.calm_inp, head_hidden=args.head_hidden).to(dev)
+    gen.register_buffer("z_scale8", torch.ones((), device=dev))
     return gen, aes
+
+
+@torch.no_grad()
+def set_latent_scale(gen, aes, data, dev):
+    """--norm-latents: divide targets by their average norm / sqrt(dim), measured once on 64 training windows."""
+    x = data.train()[:64].to(dev)
+    def rms(ae, k):
+        z = latents(ae, x[:, :x.shape[1] // k * k].reshape(-1, k))
+        return z.pow(2).mean().sqrt()
+    if gen.mode == "fixed4":
+        gen.z_scale.fill_(rms(aes[4], 4))
+    else:
+        gen.z_scale.fill_(rms(aes[16], 16)); gen.z_scale8.fill_(rms(aes[8], 8))
+    print(f"latent scale: {gen.z_scale.item():.3f}" + ("" if gen.mode == "fixed4" else f", K=8 {gen.z_scale8.item():.3f}"), flush=True)
 
 
 def train(args):
@@ -267,6 +288,8 @@ def train(args):
     amp_dtype = torch.bfloat16 if bf16 else torch.float16
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp and not bf16)
     data = Windows(args.data, args.context + 16, args.batch, args.seed)
+    if args.norm_latents:
+        set_latent_scale(gen, aes, data, dev)
     tokens_per_step = args.batch * args.context * args.accum
     total = math.ceil(args.tokens / tokens_per_step)   # replaced after 30 steps when --hours is set
     os.makedirs(args.out, exist_ok=True)
@@ -280,6 +303,7 @@ def train(args):
         data.rng = np.random.default_rng(args.seed + step)
         print(f"Resumed at step {step}", flush=True)
     t0, last_save, s0 = time.time(), time.time(), step
+    window = []                                              # losses since the last log line (one batch is noisy)
     fixed_total = os.path.exists(ckpt) and args.hours
     while step < total:
         if args.hours and not fixed_total and step == s0 + 30:
@@ -300,11 +324,15 @@ def train(args):
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         scaler.step(opt); scaler.update()
         step += 1
+        window.append((loss.item(), parts))
         if step % args.log_every == 0 or step == total:
             el = time.time() - t0
-            print(f"step {step}/{total}  loss {loss.item():.4f} {parts}  lr {lr:.2e}  "
-                  f"{step * tokens_per_step / max(el, 1e-9) / 1e3:.1f}k tok/s (this session)", flush=True)
-            log.append({"step": step, "loss": loss.item(), **parts})
+            avg = float(np.mean([w[0] for w in window]))
+            pavg = {k: round(float(np.mean([w[1][k] for w in window])), 4) for k in window[-1][1]}
+            print(f"step {step}/{total}  mean loss {avg:.4f} {pavg}  lr {lr:.2e}  "
+                  f"{(step - s0) * tokens_per_step / max(el, 1e-9) / 1e3:.1f}k tok/s", flush=True)
+            log.append({"step": step, "loss": avg, **pavg})
+            window = []
         if time.time() - last_save > args.save_minutes * 60 or step == total:
             torch.save({"gen": gen.state_dict(), "opt": opt.state_dict(), "scaler": scaler.state_dict(),
                         "step": step, "log": log, "total": total}, ckpt)
@@ -350,6 +378,9 @@ def main():
     ap.add_argument("--lr", type=float, default=6e-4)
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--samples", type=int, default=8, help="head samples per position for the energy score")
+    ap.add_argument("--calm-inp", action="store_true", help="CALM's input projection (MLP + LayerNorm) instead of one Linear")
+    ap.add_argument("--norm-latents", action="store_true", help="scale target latents to unit RMS")
+    ap.add_argument("--head-hidden", type=int, default=1024, help="width of the energy head")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log-every", type=int, default=50)
     ap.add_argument("--save-minutes", type=float, default=20)
