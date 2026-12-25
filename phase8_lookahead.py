@@ -91,18 +91,21 @@ def loss_fn(look, m, x, n_samples, amp_dtype, frac=1.0, calm_check=False):
     """x [B, T+16]. Position i (read chunks 0..i) predicts chunks i+1 (sanity) and i+2..i+4 (lookahead).
     frac < 1: the heads train on a random share of the positions (memory); the backbone still reads them all."""
     b, t = x.shape[0], x.shape[1] - 16
+    tuned = any(q.requires_grad for q in m.parameters())                    # Phase 8B: top layers + CALM head train
+    with torch.set_grad_enabled(tuned):
+        h = backbone(m, x[:, :t]).float()                                   # [B, P, d]; frozen layers build no graph
     with torch.no_grad():
-        h = backbone(m, x[:, :t]).float()                                   # [B, P, d]
         p = h.shape[1]
         ch = x.view(b, -1, 4)                                               # [B, P+4, 4]
         z = calm_latents(m, ch[:, 1:].reshape(-1, 4)).view(b, p + 3, -1)    # z[:, c-1] = chunk c
         e = chunk_embed(m, ch.reshape(-1, 4)).view(b, p + 4, -1).float()    # e[:, c]   = chunk c
         ein = torch.stack([e[:, r: r + p] for r in range(1, LOOK + 1)], 2)  # [B, P, LOOK, d]: chunks i+1..i+3
         tgt = torch.stack([z[:, k - 1: k - 1 + p] for k in range(1, LOOK + 2)], 2)  # [B, P, LOOK+1, L]: chunk i+k
-        hs, ein, tgt = h.reshape(b * p, -1), ein.reshape(b * p, LOOK, -1), tgt.reshape(b * p, LOOK + 1, -1)
-        if frac < 1:
-            keep = torch.randperm(b * p, device=x.device)[: max(1, int(b * p * frac))]
-            hs, ein, tgt = hs[keep], ein[keep], tgt[keep]
+        ein, tgt = ein.reshape(b * p, LOOK, -1), tgt.reshape(b * p, LOOK + 1, -1)
+        keep = torch.randperm(b * p, device=x.device)[: max(1, int(b * p * frac))] if frac < 1 else None
+    hs = h.reshape(b * p, -1)
+    if keep is not None:
+        hs, ein, tgt = hs[keep], ein[keep], tgt[keep]
     parts, total = {}, 0
     with torch.autocast(x.device.type, dtype=amp_dtype, enabled=x.device.type == "cuda"):
         o = look.cond(hs, ein)                                              # [N, LOOK, d]
@@ -113,7 +116,11 @@ def loss_fn(look, m, x, n_samples, amp_dtype, frac=1.0, calm_check=False):
         ls = energy_score(look.sanity(hs, n_samples), tgt[:, 0])
         total = total + ls
         parts["skill1_ours"] = round(skill(ls.item(), tgt[:, 0], n_samples), 4)
-    if calm_check:
+    if tuned:      # keep CALM-M's own next-chunk prediction good while its top layers change
+        lc = energy_score(m.generative_head.sample(hs.unsqueeze(0).expand(n_samples, *hs.shape)).movedim(0, -2).float(), tgt[:, 0])
+        total = total + lc
+        parts["skill1_calm"] = round(skill(lc.item(), tgt[:, 0], n_samples), 4)
+    elif calm_check:
         with torch.no_grad():
             hc, tc = hs[:512], tgt[:512, 0]
             s = m.generative_head.sample(hc.unsqueeze(0).expand(n_samples, *hc.shape)).movedim(0, -2).float()
@@ -163,7 +170,7 @@ def write16(m, look, prefix, t, context):
 
 
 @torch.no_grad()
-def run_eval(m, look, data, starts, ts, args, dev, tag):
+def run_eval(m, m0, look, data, starts, ts, args, dev, tag):
     look.eval()
     res = []
     for t in ts:
@@ -172,8 +179,9 @@ def run_eval(m, look, data, starts, ts, args, dev, tag):
             s = starts[i:i + args.eval_batch]
             w = torch.from_numpy(data.data[s[:, None] + np.arange(args.context + 16)[None]].astype(np.int64)).to(dev)
             pre, y = w[:, :args.context], w[:, args.context:]
-            a, pa = write16(m, look, pre, t, args.context)
-            bb, pb = write16(m, look, pre, t, args.context)
+            mm = m0 if t is None else m                                    # baseline = released CALM-M
+            a, pa = write16(mm, look, pre, t, args.context)
+            bb, pb = write16(mm, look, pre, t, args.context)
             A.append(a); B.append(bb); Y.append(y.cpu()); P.append(((pa + pb) / 2).float())
         a, bb, y, p = torch.cat(A), torch.cat(B), torch.cat(Y), torch.cat(P)
         per = brier_parts(a, bb, y)
@@ -187,24 +195,37 @@ def run_eval(m, look, data, starts, ts, args, dev, tag):
     return res
 
 
-def evaluate(m, look, data, args, dev):
+def evaluate(m, look, data, args, dev, m0=None):
     """Pre-registered: pick t on a tuning set, then test once on the Phase 7 held-out positions."""
+    m0 = m if m0 is None else m0
     rng = np.random.default_rng(4321)
     tune = rng.integers(data.train_end, len(data.data) - args.context - 16, args.tune_n)
-    tune_res = run_eval(m, look, data, tune, [None] + args.grid, args, dev, "tune")
+    tune_res = run_eval(m, m0, look, data, tune, [None] + args.grid, args, dev, "tune")
     base = tune_res[0]["brierlm"]
     ok = [r for r in tune_res[1:] if r["brierlm"] >= args.tune_ratio * base]
     chosen = min(ok, key=lambda r: r["threshold"])["threshold"] if ok else max(args.grid)
     print(f"CHOSEN t = {chosen} (tune: smallest t with BrierLM >= {args.tune_ratio} x CALM-M's {base:.3f})", flush=True)
     test = data.val_starts(args.eval_n, args.context)                    # seed 1234: the first 1000 are Phase 7's positions
-    test_res = run_eval(m, look, data, test, [None, chosen, 1.01, 0.0], args, dev, "test")
+    test_res = run_eval(m, m0, look, data, test, [None, chosen, 1.01, 0.0], args, dev, "test")
     return {"chosen_t": chosen, "tune": tune_res, "test": test_res}
 
 
 def setup(args):
     m = load_calm(args.calm_repo, args.device, torch.float32)    # float32: CALM-M overflows in float16
-    look = Lookahead(m, layers=args.layers).to(args.device)
+    look = Lookahead(m, layers=args.layers).to(args.device)      # (its head copy is taken before any tuning)
+    if args.unfreeze:
+        for q in list(m.transformer.layers[-args.unfreeze:].parameters()) + list(m.transformer.norm.parameters()) \
+                + list(m.generative_head.parameters()):
+            q.requires_grad_(True)
     return m, look
+
+
+def tuned_state(m):
+    return {k: v for k, v in m.named_parameters() if v.requires_grad}
+
+
+def load_tuned(m, st):
+    m.load_state_dict({**m.state_dict(), **st})
 
 
 def train(args):
@@ -212,8 +233,14 @@ def train(args):
     dev = args.device
     m, look = setup(args)
     n_tr = sum(p.numel() for p in look.parameters() if p.requires_grad)
-    print(f"lookahead: {n_tr / 1e6:.1f}M trainable parameters (CALM-M frozen)", flush=True)
-    opt = torch.optim.AdamW([p for p in look.parameters() if p.requires_grad], lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
+    mt = [q for q in m.parameters() if q.requires_grad]
+    print(f"lookahead: {n_tr / 1e6:.1f}M trainable parameters; CALM-M: "
+          + (f"top {args.unfreeze} layers + head trainable ({sum(q.numel() for q in mt) / 1e6:.1f}M, lr x {args.backbone_lr_scale})" if mt else "frozen"), flush=True)
+    groups = [{"params": [p for p in look.parameters() if p.requires_grad], "scale": 1.0}]
+    if mt:
+        groups.append({"params": mt, "scale": args.backbone_lr_scale})
+    opt = torch.optim.AdamW(groups, lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
+    trainable = [q for g in groups for q in g["params"]]
     amp_dtype = torch.float16
     scaler = torch.amp.GradScaler("cuda", enabled=dev.startswith("cuda"))
     data = Windows(args.data, args.context + 16, args.batch, args.seed)
@@ -222,7 +249,7 @@ def train(args):
     step, total, log = 0, math.ceil(args.tokens / (args.batch * args.context)), []
     if os.path.exists(ckpt):
         st = torch.load(ckpt, map_location=dev, weights_only=False)
-        look.load_state_dict(st["look"]); opt.load_state_dict(st["opt"]); scaler.load_state_dict(st["scaler"])
+        look.load_state_dict(st["look"]); load_tuned(m, st.get("calm", {})); opt.load_state_dict(st["opt"]); scaler.load_state_dict(st["scaler"])
         step, total, log = st["step"], st["total"], st["log"]
         data.rng = np.random.default_rng(args.seed + step)
         print(f"Resumed at step {step}/{total}", flush=True)
@@ -235,7 +262,7 @@ def train(args):
             print(f"--hours {args.hours}: {total} steps, {total * args.batch * args.context / 1e6:.0f}M tokens", flush=True)
         lr = args.lr * min(1, (step + 1) / args.warmup) * 0.5 * (1 + math.cos(math.pi * min(1, step / max(total, 1))))
         for g in opt.param_groups:
-            g["lr"] = lr
+            g["lr"] = lr * g["scale"]
         x = data.train().to(dev)
         try:
             loss, parts = loss_fn(look, m, x, args.samples, amp_dtype, frac, calm_check=(step + 1) % args.log_every == 0)
@@ -258,7 +285,7 @@ def train(args):
             continue
         bad = 0
         scaler.unscale_(opt)
-        torch.nn.utils.clip_grad_norm_(look.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(trainable, 1.0)
         scaler.step(opt); scaler.update()
         step += 1
         window.append(parts)
@@ -272,19 +299,28 @@ def train(args):
             log.append({"step": step, **avg})
             window = []
         if time.time() - last_save > args.save_minutes * 60 or step == total:
-            torch.save({"look": look.state_dict(), "opt": opt.state_dict(), "scaler": scaler.state_dict(),
+            torch.save({"look": look.state_dict(), "calm": tuned_state(m), "opt": opt.state_dict(), "scaler": scaler.state_dict(),
                         "step": step, "total": total, "log": log}, ckpt)
             last_save = time.time()
-    torch.save(look.state_dict(), os.path.join(args.out, "look.pt"))
-    res = evaluate(m, look, data, args, dev)
+    torch.save({"look": look.state_dict(), "calm": tuned_state(m)}, os.path.join(args.out, "look.pt"))
+    m0 = None
+    if args.unfreeze:
+        for q in m.parameters():
+            q.requires_grad_(False)
+        m0 = load_calm(args.calm_repo, dev, torch.float32)       # released CALM-M for the baseline row
+    res = evaluate(m, look, data, args, dev, m0)
     json.dump({"args": vars(args), **res, "log": log}, open(os.path.join(args.out, "metrics_phase8.json"), "w"))
 
 
 def eval_only(args):
     m, look = setup(args)
-    look.load_state_dict(torch.load(args.ckpt, map_location=args.device))
+    st = torch.load(args.ckpt, map_location=args.device)
+    look.load_state_dict(st["look"]); load_tuned(m, st["calm"])
+    for q in m.parameters():
+        q.requires_grad_(False)
+    m0 = load_calm(args.calm_repo, args.device, torch.float32) if st["calm"] else None
     data = Windows(args.data, args.context + 16, 1, 0)
-    res = evaluate(m, look, data, args, args.device)
+    res = evaluate(m, look, data, args, args.device, m0)
     os.makedirs(args.out, exist_ok=True)
     json.dump({"args": vars(args), **res}, open(os.path.join(args.out, "metrics_phase8.json"), "w"))
 
@@ -305,6 +341,8 @@ def main():
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--layers", type=int, default=3)
     ap.add_argument("--samples", type=int, default=8)
+    ap.add_argument("--unfreeze", type=int, default=0, help="Phase 8B: also train CALM-M's top N layers and its head")
+    ap.add_argument("--backbone-lr-scale", type=float, default=0.1)
     ap.add_argument("--pos-frac", type=float, default=0.5, help="share of positions the heads train on per batch")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log-every", type=int, default=200)
