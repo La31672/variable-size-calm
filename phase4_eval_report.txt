@@ -4,9 +4,13 @@ ref4 = released CALM K=4 autoencoder (about 75x more training data): reference o
 
 Share of spans that survive (all pieces rebuilt exactly):
   model     wiki     cnn    code   prose: easiest 25%  hardest 25%
+  k2       99.0%   99.4%   16.1%                99.1%        99.1%
+  k4       95.5%   97.6%    3.3%                97.4%        95.2%
   ref4    100.0%   99.9%   95.3%                99.8%       100.0%
   k8       93.7%   95.6%    3.3%                96.2%        92.7%
+  k8c      96.2%   98.3%   89.4%                97.8%        96.3%
   k16      74.5%   78.8%    2.2%                79.7%        67.9%
+  k16c     80.8%   85.0%   74.4%                86.6%        75.1%
 
 PRE-REGISTERED TESTS (K=16, prose)
   H1  easiest minus hardest quarter = +11.8 points, CI +7.0 to +16.3   need >= +10 and CI bottom > 0  ->  PASS
@@ -15,12 +19,16 @@ PRE-REGISTERED TESTS (K=16, prose)
   Decision: easy text packs into 16-token chunks more often than hard text. Go to Phase 5.
 
 SECONDARY (not deciding)
+  k2: easiest minus hardest = +0.0 points (CI -0.9 to +0.9); partial surprisal|rarity = -0.051 (CI -0.084 to -0.019)
+  k4: easiest minus hardest = +2.2 points (CI +0.5 to +4.1); partial surprisal|rarity = +0.006 (CI -0.036 to +0.043)
   ref4: easiest minus hardest = -0.2 points (CI -0.5 to +0.0); partial surprisal|rarity = -0.045 (CI -0.071 to -0.001)
   k8: easiest minus hardest = +3.5 points (CI +1.5 to +5.6); partial surprisal|rarity = +0.005 (CI -0.033 to +0.038)
+  k8c: easiest minus hardest = +1.5 points (CI -0.0 to +3.1); partial surprisal|rarity = -0.015 (CI -0.051 to +0.022)
+  k16c: easiest minus hardest = +11.5 points (CI +8.0 to +14.7); partial surprisal|rarity = +0.016 (CI -0.017 to +0.046)
 
-  Oracle variable chunking (largest K in 16/8/4 that survives; K=4 from ref4; upper bound):
-    prose  12.0 tokens per vector on average (fixed K=4: 4.0); 16: 77%, 8: 18%, 4: 5% (of which fail even at 4: 0.1%)
-    code   4.1 tokens per vector on average (fixed K=4: 4.0); 16: 2%, 8: 1%, 4: 97% (of which fail even at 4: 4.7%)
+  Oracle variable chunking (largest K in 16/8/4 that survives; K=4 from k4; upper bound):
+    prose  12.0 tokens per vector on average (fixed K=4: 4.0); 16: 77%, 8: 18%, 4: 5% (of which fail even at 4: 3.1%)
+    code   4.1 tokens per vector on average (fixed K=4: 4.0); 16: 2%, 8: 1%, 4: 97% (of which fail even at 4: 96.7%)
 
   Rarity router (K=16 if rarity < 9.76 bits else K=8; threshold chosen on WikiText so its
   error is at most fixed K=8's + 1 point):

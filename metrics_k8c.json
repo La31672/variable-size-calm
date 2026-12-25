@@ -1,0 +1,89 @@
+{
+ "k": 8,
+ "tokens": 500039680,
+ "steps": 7630,
+ "val_exact_recon": 0.9925499558448792,
+ "history": [
+  {
+   "step": 500,
+   "tokens": 32768000,
+   "val_exact_recon": 0.5983499884605408
+  },
+  {
+   "step": 1000,
+   "tokens": 65536000,
+   "val_exact_recon": 0.9389500021934509
+  },
+  {
+   "step": 1500,
+   "tokens": 98304000,
+   "val_exact_recon": 0.9739999771118164
+  },
+  {
+   "step": 2000,
+   "tokens": 131072000,
+   "val_exact_recon": 0.9833499789237976
+  },
+  {
+   "step": 2500,
+   "tokens": 163840000,
+   "val_exact_recon": 0.9880499839782715
+  },
+  {
+   "step": 3000,
+   "tokens": 196608000,
+   "val_exact_recon": 0.9891499876976013
+  },
+  {
+   "step": 3500,
+   "tokens": 229376000,
+   "val_exact_recon": 0.9912999868392944
+  },
+  {
+   "step": 4000,
+   "tokens": 262144000,
+   "val_exact_recon": 0.9910999536514282
+  },
+  {
+   "step": 4500,
+   "tokens": 294912000,
+   "val_exact_recon": 0.9911999702453613
+  },
+  {
+   "step": 5000,
+   "tokens": 327680000,
+   "val_exact_recon": 0.9922999739646912
+  },
+  {
+   "step": 5500,
+   "tokens": 360448000,
+   "val_exact_recon": 0.9908999800682068
+  },
+  {
+   "step": 6000,
+   "tokens": 393216000,
+   "val_exact_recon": 0.9924499988555908
+  },
+  {
+   "step": 6500,
+   "tokens": 425984000,
+   "val_exact_recon": 0.9921000003814697
+  },
+  {
+   "step": 7000,
+   "tokens": 458752000,
+   "val_exact_recon": 0.9920499920845032
+  },
+  {
+   "step": 7500,
+   "tokens": 491520000,
+   "val_exact_recon": 0.9923999905586243
+  },
+  {
+   "step": 7630,
+   "tokens": 500039680,
+   "val_exact_recon": 0.9925499558448792
+  }
+ ],
+ "minutes": 533.3380619168281
+}

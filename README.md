@@ -125,6 +125,22 @@ Caveats and secondary results:
 - A simple rarity router (K=16 when rarity is low, else K=8) barely beats fixed K=8: 8.3-8.6 tokens per vector with about the same loss. The gap between that and the oracle's 12.0 is the router problem Phase 5 has to solve.
 - Disclosure: a smoke test of `phase4_eval.py` was run on 12 CNN/DailyMail test articles with random difficulty values before the real run. Survival rates on those articles were seen; no difficulty relationship was.
 
+## Phase 4c: more data, with code (2026-12-25)
+
+`phase4c_kaggle.ipynb`: K=16 and K=8 retrained on 500M tokens of a 600M-token mix (FineWeb-Edu plus 15% Python from codeparrot-clean-valid), about 8.7 h each. Held-out exact chunk reconstruction: K=16 **91.2%** (was 85.0%), K=8 **99.25%** (was 98.0%) (`metrics_k16c.json`, `metrics_k8c.json`). Same 4,618 spans as Phase 4 (`phase4_eval_results.csv`, columns `survive_k16c`, `survive_k8c`):
+
+| Model | WikiText | CNN | Python code | Prose, easiest 25% | Prose, hardest 25% |
+|---|---|---|---|---|---|
+| K=16, Phase 4 (200M tokens) | 74.5% | 78.8% | 2.2% | 79.7% | 67.9% |
+| **K=16, Phase 4c (500M, with code)** | **80.8%** | **85.0%** | **74.4%** | 86.6% | 75.1% |
+| K=8, Phase 4 | 93.7% | 95.6% | 3.3% | 96.2% | 92.7% |
+| **K=8, Phase 4c** | **96.2%** | **98.3%** | **89.4%** | 97.8% | 96.3% |
+
+- Code was a data problem, as Phase 4 suspected: it now packs at K=16 for 74% of spans (was 2%).
+- The Phase 4 effect holds with the new K=16: easiest minus hardest prose quarter = +11.5 points (CI +8.0 to +14.7).
+- Oracle variable chunking (16 / 8 / released 4) rises to 12.6 tokens per vector on WikiText (was 11.6), 13.5 on CNN (12.3) and 10.9 on code (4.1).
+- Not pre-registered: a follow-up measurement, not a new test.
+
 ## Phase 5a: can a router pick the chunk size? (2026-12-24)
 
 Rules in `PREREGISTRATION_PHASE5A.md`, committed before the CNN test spans were scored. Script `phase5a_router.py` (per-token surprisal from `token_feats.py`), report `phase5a_report.txt`. Routers choose K=16 or K=8 for each 16-token prose span, with the threshold set on WikiText so spans lost stay within fixed K=8's loss + 1 point, then frozen and applied to CNN.
@@ -204,6 +220,24 @@ Short tuning runs (`run_phase6_tune.py`, training data only, about 170M tokens e
 
 Even the fully trained CALM-M scores only 0.049, so in this latent space a model is only a little better than guessing, and small models trained for hours from scratch would give near-zero BrierLM for both fixed4 and draft16. The pre-registered Phase 6 tests were therefore not run; the design moved to Phase 7. (The token-LM sanity check ran out of GPU memory and was dropped, since the CALM-M reference answers the same question.)
 
-## Phase 7: draft heads on a frozen CALM-M (running)
+## Phase 7: draft heads on a frozen CALM-M (2026-12-25): FAIL
 
-`phase7_heads.py`: CALM-M's transformer stays frozen; two new heads (16-token draft with our K=16 autoencoder, 8-token fallback with our K=8, about 15M parameters) are trained on its hidden states. Baseline = CALM-M itself. Rules: `PREREGISTRATION_PHASE7.md` (H1: >= 10 tokens per pass at t = 0.5; H2: BrierLM >= 90% of CALM-M's). Notebook `phase7_kaggle.ipynb`, scoring `phase7_score.py`. Results pending.
+`phase7_heads.py`: CALM-M's transformer stays frozen; two new heads (16-token draft with our K=16 autoencoder, 8-token fallback with our K=8, 15M parameters) were trained on its hidden states for 8 hours (451M tokens). Baseline = CALM-M itself. Rules: `PREREGISTRATION_PHASE7.md`. Results: `phase7_report.txt`, `phase7_curve.png`, `metrics_phase7.json` (1,000 held-out positions, two 16-token continuations each).
+
+| Model | Tokens/pass | BrierLM | Brier-1 | Token acc. |
+|---|---|---|---|---|
+| CALM-M (fixed K=4) | 4.0 | 0.82 | 0.030 | 3.4% |
+| draft16, t = 0.5 (pre-registered) | 8.0 | 0.00 | 0.012 | 0.9% |
+| draft16, t = 0 (keep all 16) | 16.0 | 0.00 | 0.007 | 0.7% |
+| 8-token head only | 8.0 | 0.00 | 0.011 | 0.7% |
+
+| Pre-registered test (t = 0.5) | Result | Outcome |
+|---|---|---|
+| H1: >= 10 tokens per pass | 8.0 (CI 8.0 to 8.0) | **FAIL** |
+| H2: BrierLM >= 90% of CALM-M's | 0.000 | **FAIL** |
+
+**Reading:** the decoder was confident about almost no generated 16-token vector, so the check fell back every time; and even the 8-token head reached only a third of CALM-M's Brier-1 and almost never got two tokens in a row right. Training skill went flat (8-token 0.027 at step 28k, 0.028 at the end, against 0.049 for CALM-M's own head on its own vectors), so more training would not fix it. Our explanation: CALM-M's frozen hidden states were trained for its own K=4 vector space; our autoencoders define a different space, and a small head on frozen states cannot bridge it. The packing and checking results (Phases 4-5c) do not depend on this. BrierLM here scores 16 freely generated tokens, which is much harsher than CALM's paper setting, so absolute values are not comparable with the paper.
+
+## Phase 8: lookahead heads in CALM's own vector space (running)
+
+`phase8_lookahead.py`: stays in CALM's own space. Each backbone pass, CALM-M's own head writes the next 4 tokens (always kept); a small causal lookahead trunk (3 layers) and a warm-started copy of CALM-M's head guess the next 1-3 chunks as released K=4 vectors; a guessed chunk is kept only if the released decoder is confident about all its tokens. A pass writes 4 to 16 tokens, and the worst case is plain CALM-M. A fresh head trained on the next chunk checks the training recipe against CALM-M's own head. Rules: `PREREGISTRATION_PHASE8.md` (threshold picked on a 2,000-position tuning set; test on 4,000 positions; H1: >= 6 tokens per pass; H2: BrierLM >= 90% of CALM-M's). Notebook `phase8_kaggle.ipynb`, scoring `phase8_score.py`. Results pending.

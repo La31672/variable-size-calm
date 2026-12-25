@@ -1,0 +1,15 @@
+Phase 7 report (1000 held-out positions; rules: PREREGISTRATION_PHASE7.md)
+
+  model                          tokens/pass   BrierLM  Brier-1  Brier-4  token acc
+  CALM-M                                 4.0      0.82    0.030   0.0035       3.4%
+  draft16, t = 0.00                     16.0      0.00    0.007   0.0000       0.7%
+  draft16, t = 0.30                      8.0      0.00    0.011   0.0000       0.8%
+  draft16, t = 0.50                      8.0      0.00    0.012   0.0000       0.9%
+  draft16, t = 0.70                      8.0      0.00    0.012   0.0000       0.8%
+  draft16, t = 0.90                      8.0      0.00    0.013   0.0000       1.0%
+  draft16, always fall back (=K8)         8.0      0.00    0.011   0.0000       0.7%
+
+PRE-REGISTERED TESTS (t = 0.50)
+  H1  8.0 tokens/pass, CI 8.0 to 8.0   need >= 10.0  ->  FAIL
+  H2  BrierLM ratio draft16 / CALM-M = 0.000, CI 0.000 to 0.000   need >= 0.90  ->  FAIL
+  Note: baseline BrierLM is below 1, so the ratio is noisy; read it with the Brier-1 column.
