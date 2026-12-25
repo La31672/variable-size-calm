@@ -1,0 +1,18 @@
+Phase 5b report - draft-and-check with the own K=16 autoencoder (2000 WikiText dev, 2016 CNN test spans)
+Rules: PREREGISTRATION_PHASE5B.md. Confidence = lowest chosen-token probability over the 16 decoded tokens.
+Threshold t = 0.57 (set on WikiText: spans lost <= fixed K=8 + 1 point).
+
+  set          AUROC  tokens/step  spans lost  drafts kept  fixed K=8 lost  perfect detection
+  WikiText     0.951          9.6        4.7%          66%            3.8%               11.6
+  CNN          0.958         10.2        2.7%          72%            1.7%               12.3
+
+PRE-REGISTERED TESTS (CNN)
+  H1  AUROC = 0.958, CI 0.947 to 0.968   need >= 0.85, CI bottom >= 0.80  ->  PASS
+  H2  10.2 tokens/step, CI 9.8 to 10.7; spans lost 2.7% (limit 3.7%)   need >= 10.0, CI bottom > 8.0  ->  PASS
+
+SECONDARY (not deciding)
+  top-2 logit gap instead of probability: AUROC CNN 0.950
+  noise 1x posterior std: K=16 drafts right 85.2%, AUROC 0.956 (CNN)
+  noise 2x posterior std: K=16 drafts right 84.7%, AUROC 0.956 (CNN)
+  noise 4x posterior std: K=16 drafts right 83.7%, AUROC 0.946 (CNN)
+  code spans: K=16 right 74.4%, AUROC 0.974

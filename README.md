@@ -140,6 +140,7 @@ Caveats and secondary results:
 - The Phase 4 effect holds with the new K=16: easiest minus hardest prose quarter = +11.5 points (CI +8.0 to +14.7).
 - Oracle variable chunking (16 / 8 / released 4) rises to 12.6 tokens per vector on WikiText (was 11.6), 13.5 on CNN (12.3) and 10.9 on code (4.1).
 - Not pre-registered: a follow-up measurement, not a new test.
+- Draft-and-check rerun with the Phase 4c autoencoders (same scripts and threshold rules; follow-up, not a new pre-registration; `phase5b_report_4c.txt`, `phase5c_report_4c.txt`). On CNN: whole-draft check (5b) **10.2 tokens/step at 2.7% spans lost** (AUROC 0.958); per-half fallback (5c) **11.5 tokens/step at 2.3% lost** (CI 11.1 to 11.9), against 10.6 at 4.7% with the Phase 4 autoencoders and 1.7% for fixed K=8 (8 tokens/step). With better autoencoders the whole-draft check improves too, so the per-half gain over it shrinks to +0.26 (CI +0.02 to +0.49), below 5c's +0.5 bar.
 
 ## Phase 5a: can a router pick the chunk size? (2026-12-24)
 
