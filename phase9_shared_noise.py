@@ -46,6 +46,12 @@ def head_sample(head, h, noise):
         return head.final_layer(ne).float()
 
 
+def load_heads(path, dev):
+    """look.pt -> (lookahead state, tuned CALM-M state). Phase 8 saved the bare state dict; 8B saved a dict."""
+    st = torch.load(path, map_location=dev)
+    return (st["look"], st.get("calm") or {}) if "look" in st else (st, {})
+
+
 def draw_noise(gen, shape, dev):
     return (torch.rand(shape, generator=gen) - 0.5).to(dev)
 
@@ -159,14 +165,14 @@ def main():
 
     m = load_calm(args.calm_repo, dev, torch.float32)
     look = Lookahead(m, layers=args.layers).to(dev)
-    st = torch.load(args.ckpt, map_location=dev)
-    look.load_state_dict(st["look"]); load_tuned(m, st.get("calm", {}))
+    look_st, calm_st = load_heads(args.ckpt, dev)
+    look.load_state_dict(look_st); load_tuned(m, calm_st)
     for q in list(m.parameters()) + list(look.parameters()):
         q.requires_grad_(False)
     look0 = Lookahead(m, layers=args.layers).to(dev)            # untrained: o = h, a copy of the reference head
     m.eval(); look.eval(); look0.eval()
-    ref = "CALM-M with 8B's tuned top layers" if st.get("calm") else "released CALM-M"
-    print(f"reference model: {ref}", flush=True)
+    ref = "CALM-M with 8B's tuned top layers" if calm_st else "released CALM-M"
+    print(f"reference model: {ref}; device: {dev}", flush=True)
 
     data = Windows(args.data, args.context + 16, 1, 0)
     starts = data.val_starts(args.eval_n, args.context)        # seed 1234: the Phase 7/8 test positions

@@ -31,7 +31,7 @@ import torch.nn.functional as F
 from phase6_generator import Windows
 from phase7_heads import load_calm, backbone
 from phase8_lookahead import Lookahead, LOOK, chunk_embed
-from phase9_shared_noise import head_sample
+from phase9_shared_noise import head_sample, load_heads
 
 
 def decoder_logits(m, z):
@@ -97,9 +97,9 @@ def main():
 
     m = load_calm(args.calm_repo, dev, torch.float32)
     look = Lookahead(m, layers=args.layers).to(dev)
-    st = torch.load(args.init, map_location=dev)
-    assert not st.get("calm"), "Phase 10 starts from Phase 8's heads (frozen CALM-M), not 8B's"
-    look.load_state_dict(st["look"])
+    look_st, calm_st = load_heads(args.init, dev)
+    assert not calm_st, "Phase 10 starts from Phase 8's heads (frozen CALM-M), not 8B's"
+    look.load_state_dict(look_st)
     params = [q for n, q in look.named_parameters() if not n.startswith("sanity")]
     for q in look.sanity.parameters():
         q.requires_grad_(False)
@@ -118,7 +118,7 @@ def main():
     t0, s0, last_save, window, bad = time.time(), step, time.time(), [], 0
     fixed = bool(os.path.exists(ckpt) or not args.hours)
     pos_n = args.pos_n
-    print(f"self-distillation: {sum(q.numel() for q in params) / 1e6:.1f}M trainable parameters, CALM-M frozen", flush=True)
+    print(f"device: {dev}; self-distillation: {sum(q.numel() for q in params) / 1e6:.1f}M trainable parameters, CALM-M frozen", flush=True)
     while step < total:
         if not fixed and step == s0 + 30:
             total = max(step + 1, int(args.hours * 3600 / ((time.time() - t0) / 30)))
