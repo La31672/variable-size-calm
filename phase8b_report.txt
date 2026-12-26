@@ -1,0 +1,29 @@
+Phase 8 report (rules: PREREGISTRATION_PHASE8.md)
+
+Tuning set (2000 positions): pick the smallest t whose BrierLM >= 0.95 x CALM-M's
+  model                              tokens/pass   BrierLM  Brier-1  Brier-4  token acc
+  CALM-M                                    4.00      0.93    0.034   0.0036       3.6%
+  lookahead, t = 0.50                       4.19      0.82    0.035   0.0027       3.8%
+  lookahead, t = 0.60                       4.09      1.01    0.035   0.0040       3.9%
+  lookahead, t = 0.70                       4.04      0.95    0.033   0.0038       3.7%
+  lookahead, t = 0.80                       4.02      0.93    0.034   0.0035       3.6%
+  lookahead, t = 0.90                       4.01      0.77    0.032   0.0026       3.6%
+  lookahead, t = 0.95                       4.00      0.91    0.035   0.0033       3.6%
+  lookahead, t = 0.99                       4.00      0.83    0.034   0.0029       3.8%
+  -> chosen t = 0.6
+
+Test set (4000 held-out positions, the same as Phase 7), run once:
+  model                              tokens/pass   BrierLM  Brier-1  Brier-4  token acc
+  CALM-M                                    4.00      0.64    0.029   0.0022       3.3%
+  lookahead, t = 0.60 (chosen)              4.08      0.74    0.032   0.0025       3.6%
+  lookahead, never keep (=CALM-M)           4.00      0.73    0.032   0.0023       3.5%
+  lookahead, always keep (16/pass)         16.00      0.39    0.026   0.0007       3.3%
+
+PRE-REGISTERED TESTS (test set, t = 0.6)
+  H1  4.08 tokens/pass, CI 4.08 to 4.09   need >= 6.0 and CI bottom > 4.0  ->  FAIL
+  H2  BrierLM ratio lookahead / CALM-M = 1.151, CI 0.957 to 1.470   need >= 0.90  ->  PASS
+      (secondary: Brier-1 ratio 1.094, CI 0.995 to 1.201)
+
+SANITY (not deciding): skill on the next chunk, last 10 log lines
+  our fresh head 0.0479   CALM-M's own head 0.0574   (pass if ours is within 0.01)
+  lookahead skill: chunk +2 0.0259, +3 0.0247, +4 0.0242
